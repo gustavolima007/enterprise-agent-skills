@@ -140,3 +140,43 @@ uma do seu jeito. É por isso que o diferencial aqui é a esteira adaptada à
 sua empresa, não um placar mágico.
 
 Tarefas, respostas e limitações do v2 em [`benchmark/v2/`](benchmark/v2/).
+
+### Benchmark v3: a régua certa
+
+Acerto empatou no v1 e no v2, então o v3 mede o que a esteira realmente
+muda: consistência do checklist, custo em texto e padrão da casa.
+
+| Régua | Sem esteira | Com esteira |
+|---|---|---|
+| Checklist de escrita segura | 11/16 (69%) | **16/16 (100%)** |
+| Checklist de tuning | 4/6 (67%) | **6/6 (100%)** |
+| Custo total (4 tarefas) | 280 palavras | 304 palavras (+8,6%) |
+| Pediu logo/paleta quando faltava | não | **sim, com educação** |
+
+A esteira não deixa o modelo mais inteligente — deixa ele consistente e no
+padrão da casa, por +9% de texto. Sem ela faltou amostra, lock timeout,
+número esperado e baseline de tuning. Detalhes e limitações em
+[`benchmark/v3/`](benchmark/v3/).
+
+## A ordem das skills (quem decide é o grill-me)
+
+```mermaid
+flowchart TD
+    A[Demanda chega] --> B[grill-me: fecha requisito<br/>e decide quais skills entram]
+    B --> C{Tem tela / design?}
+    C -- sim --> D[Impeccable + Taste<br/>pede logo/paleta com educação]
+    C -- não --> E[Pula design]
+    D --> F[Ponytail: solução mais simples]
+    E --> F
+    F --> G{Mexe em banco / dados?}
+    G -- sim --> H[sql-safety-and-tuning]
+    G -- não --> I[Pula banco]
+    H --> J[code-review-and-quality<br/>revisão e teste]
+    I --> J
+    J --> K{Humano aprova o diff?}
+    K -- não --> B
+    K -- sim --> L[Merge]
+```
+
+Começo e fim nunca pulam. Design e banco só entram se o contexto pede.
+Token Diet fica ligada o tempo todo — é o modo de trabalhar, não uma etapa.
