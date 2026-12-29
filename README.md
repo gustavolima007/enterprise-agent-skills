@@ -38,6 +38,12 @@ flowchart TD
 
 A regra que amarra tudo: **tarefa pequena, limite claro, revisão humana**. O agente escreve, eu reviso o diff, e o merge é sempre decisão de uma pessoa. Fila overnight sem revisão vira bagunça — aprendi do jeito difícil.
 
+## Instalar
+
+```bash
+npx skills add gustavolima007/enterprise-agent-skills
+```
+
 ## Minha skill
 
 ### [sql-safety-and-tuning](skills/sql-safety-and-tuning/SKILL.md) — criada por mim
