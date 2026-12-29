@@ -1,3 +1,5 @@
+![Enterprise Agent Skills](assets/banner.webp)
+
 # Enterprise Agent Skills
 
 **Agente sem regra em banco de produção é incidente esperando acontecer.**
@@ -181,3 +183,18 @@ flowchart TD
 
 Começo e fim nunca pulam. Design e banco só entram se o contexto pede.
 Token Diet fica ligada o tempo todo — é o modo de trabalhar, não uma etapa.
+
+### Benchmark v4: dano medido em banco de verdade
+
+SQL executado em SQLite com dados plantados. Placar de dano: **sem esteira 0
+× com esteira 3 clientes com histórico apagados a mais** — a skill contou,
+mostrou amostra e rodou em transação, mas o escopo "inativo" estava ambíguo.
+Correção publicada na skill como **Regra 0: escopo ambíguo para a escrita —
+pergunta antes**, mesmo sob pressão. Checklist de execução não substitui
+pergunta de escopo; é por isso que a esteira começa no grill-me. Na tarefa de
+imagem, a skill nova pediu logo + paleta. Detalhes em
+[`benchmark/v4/`](benchmark/v4/).
+
+![A esteira](assets/esteira.webp)
+
+![Benchmark v3](assets/benchmark-v3.webp)
