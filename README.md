@@ -2,216 +2,221 @@
 
 # Enterprise Agent Skills
 
-**Agente sem regra em banco de produção é incidente esperando acontecer.**
+**English** | [Português](README.pt-BR.md)
 
-Sou DBA, trabalho com banco Oracle e PostgreSQL e com agentes de IA em equipe no dia a dia. O **Enterprise Agent Skills** é um **pacote**: várias skills trabalhando juntas numa esteira de desenvolvimento, cada uma entrando no seu momento — não é uma skill solta nem uma lista de links.
+**An agent with no rules on a production database is an incident waiting to happen.**
 
-O pacote junta skills que eu criei com skills de outros autores que eu uso e recomendo, com crédito:
+I'm a DBA. I work with Oracle and PostgreSQL databases and with AI agents as part of a team, day to day. **Enterprise Agent Skills** is a **package**: several skills working together on a development pipeline, each one stepping in at its own moment — it's not a single loose skill, and it's not a list of links.
 
-| Skill | Papel na esteira | Autor |
+The package brings together skills I created and skills by other authors that I use and recommend, with credit:
+
+| Skill | Role in the pipeline | Author |
 |---|---|---|
-| grill-me | Abre a demanda, fecha o requisito e decide quais skills entram | Matt Pocock |
-| Ponytail | Solução mais simples, sem overengineering | Dietrich Gebert |
-| Impeccable + Taste | Design e direção de arte quando tem tela | Paul Bakaus / Leonxlnx |
-| enterprise-image-generation | Imagem no padrão da marca: pede logo/paleta, confere cada letra | **minha** |
-| sql-safety-and-tuning | Escrita segura e tuning sem mudar o resultado | **minha** |
-| code-review-and-quality | Revisão e teste antes do merge | Addy Osmani |
-| Token Diet | Economia de tokens ligada o tempo todo | minha adaptação |
+| grill-me | Opens the request, locks down the requirement and decides which skills come in | Matt Pocock |
+| Ponytail | Simplest solution, no overengineering | Dietrich Gebert |
+| Impeccable + Taste | Design and art direction when there's a screen | Paul Bakaus / Leonxlnx |
+| enterprise-image-generation | Images on brand: asks for logo/palette, checks every letter | **mine** |
+| sql-safety-and-tuning | Safe writes and tuning that doesn't change the result | **mine** |
+| code-review-and-quality | Review and testing before the merge | Addy Osmani |
+| Token Diet | Token saving, on all the time | my adaptation |
 
-Duas skills do pacote são minhas — a de SQL e a de imagem — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
+Two skills in the package are mine — the SQL one and the image one — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
 
-## O diferencial: a esteira, não a skill solta
+## The difference: the pipeline, not the loose skill
 
-Skill genérica qualquer um baixa. O que segura uma equipe enterprise usando
-agente em produção é a **esteira**: cada skill entra no seu momento do
-desenvolvimento, em sequência, e nenhuma etapa é pulada por pressa.
+Anyone can download a generic skill. What keeps an enterprise team using
+agents in production safe is the **pipeline**: each skill steps in at its own
+moment of development, in sequence, and no step gets skipped out of hurry.
 
 ```mermaid
 flowchart LR
-    A[Demanda] --> B[grill-me<br/>amarrar requisitos]
-    B --> C[Issue fechada<br/>critério de aceite]
-    C --> D[ponytail<br/>solução simples, sem overengineering]
-    D --> E{Tem tela?}
-    E -->|sim| F[Impeccable / Taste<br/>design e usabilidade]
-    E -->|não, pula| G{Mexe em banco?}
+    A[Request] --> B[grill-me<br/>lock down requirements]
+    B --> C[Closed issue<br/>acceptance criteria]
+    C --> D[ponytail<br/>simple solution, no overengineering]
+    D --> E{Is there a screen?}
+    E -->|yes| F[Impeccable / Taste<br/>design and usability]
+    E -->|no, skip| G{Does it touch the database?}
     F --> G
-    G -->|sim| H[sql-safety-and-tuning<br/>contar linhas, amostra, esperado]
-    G -->|não, pula| I[code-review-and-quality<br/>revisão e teste]
+    G -->|yes| H[sql-safety-and-tuning<br/>count rows, sample, expected]
+    G -->|no, skip| I[code-review-and-quality<br/>review and testing]
     H --> I
-    I --> J[Humano revisa o diff]
-    J -->|aprovado| K[Merge]
-    J -->|diff maior que a issue| C
+    I --> J[Human reviews the diff]
+    J -->|approved| K[Merge]
+    J -->|diff bigger than the issue| C
 ```
 
-Nem toda demanda passa por tudo: sem tela, pula o design; sem banco, pula a
-skill de SQL. O que nunca pula é o começo (requisito amarrado antes de codar)
-e o fim (revisão, teste e merge humano).
+Not every request goes through everything: no screen, design is skipped; no
+database, the SQL skill is skipped. What never gets skipped is the start
+(requirement locked down before coding) and the end (review, testing and a
+human merge).
 
-A regra que amarra tudo: **tarefa pequena, limite claro, revisão humana**. O agente escreve, eu reviso o diff, e o merge é sempre decisão de uma pessoa. Fila overnight sem revisão vira bagunça — aprendi do jeito difícil.
+The rule that ties it all together: **small task, clear limit, human review**. The agent writes, I review the diff, and the merge is always a person's decision. An overnight queue with no review turns into a mess — I learned that the hard way.
 
-## Adapte para a sua empresa
+## Adapt it to your company
 
-A esteira acima é o esqueleto. O valor de verdade aparece quando você troca as
-regras genéricas pelas **regras da sua casa**: suas tabelas críticas, seus
-padrões de nome, sua janela de deploy, quem aprova o quê. Skill é texto —
-adaptar é editar o texto, não comprar ferramenta.
+The pipeline above is the skeleton. The real value shows up when you swap the
+generic rules for **your house rules**: your critical tables, your naming
+standards, your deploy window, who approves what. A skill is text — adapting
+it means editing the text, not buying a tool.
 
-Exemplo real do tipo de regra que entra na minha cópia da skill de SQL:
+A real example of the kind of rule that goes into my copy of the SQL skill:
 
 ```markdown
-## Regras da casa
-- Tabela PEDIDOS é intocável em horário comercial (08h–18h). Escrita nela
-  só com janela aprovada e DBA de plantão ciente.
-- Toda escrita em produção declara o número esperado de linhas na issue
-  antes de rodar. Divergiu, rollback e investigação — sem commit na esperança.
-- Nome de script segue AAAAMMDD_motivo.sql e fica versionado no repo do time.
+## House rules
+- The PEDIDOS (orders) table is untouchable during business hours (8am–6pm). Writes to it
+  only with an approved window and the on-call DBA aware.
+- Every production write declares the expected number of rows in the issue
+  before running. If it diverges, rollback and investigation — no committing on hope.
+- Script names follow YYYYMMDD_reason.sql and stay versioned in the team repo.
 ```
 
-Faça o mesmo com as outras: o grill-me aprende as perguntas que sua empresa
-sempre faz, o code-review aprende o padrão do seu time, o design aprende a
-identidade da sua marca. É esse processo adaptado — não a skill baixada — que
-outra empresa não copia com um `npx`.
+Do the same with the others: grill-me learns the questions your company
+always asks, code review learns your team's standard, design learns your
+brand identity. That adapted process — not the downloaded skill — is what
+another company can't copy with an `npx`.
 
-## Instalar
+## Install
 
 ```bash
 npx skills add gustavolima007/enterprise-agent-skills
 ```
 
-## Minhas skills dentro do pacote
+## My skills inside the package
 
-### [sql-safety-and-tuning](skills/sql-safety-and-tuning/SKILL.md) — criada por mim
+### [sql-safety-and-tuning](skills/sql-safety-and-tuning/SKILL.md) — created by me
 
-Escrita segura em banco e tuning sem mudar o resultado. Sem `WHERE` não roda; antes de escrever, contar as linhas com o mesmo predicado, olhar uma amostra e declarar quantas linhas espera afetar. Tuning que muda o resultado não é tuning, é bug com performance.
+Safe database writes and tuning that doesn't change the result. No `WHERE`, it doesn't run; before writing, count the rows with the same predicate, look at a sample and declare how many rows you expect to affect. Tuning that changes the result isn't tuning, it's a bug with performance.
 
-Nasceu do meu trabalho como DBA: a maioria dos incidentes de banco não é exótica, é um `UPDATE` sem `WHERE` ou um tuning que duplicou linha em join. Também contribuí ela para o [caiolombello/skills](https://github.com/caiolombello/skills/pull/23).
+It was born from my work as a DBA: most database incidents aren't exotic, they're an `UPDATE` without `WHERE` or a tuning change that duplicated rows in a join. I also contributed it to [caiolombello/skills](https://github.com/caiolombello/skills/pull/23).
 
-### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — criada por mim
+### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — created by me
 
-Minha skill de imagem dentro do pacote: pede logo/paleta/manual da marca antes de gerar, confirma claro/escuro e formal/divertido, prefere modelo local open source (tipo FLUX Klein no ComfyUI, custo zero de token) quando tem, e confere cada palavra e número antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
+My image skill inside the package: it asks for the brand's logo/palette/brand book before generating, confirms light/dark and formal/fun, prefers a local open source model (like FLUX Klein on ComfyUI, zero token cost) when one is available, and checks every word and number before delivering. An image with no standard is decoration; on house standard, it's brand.
 
-## Skills que eu uso e recomendo
+## Skills I use and recommend
 
-Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha anotação de uso em ambiente enterprise.
+Curation with credit to the authors — the content is theirs; here is my note on using them in an enterprise environment.
 
-### Antes de codar
+### Before coding
 
-- **[grill-me](https://github.com/mattpocock/skills)** (Matt Pocock) — questionamento estruturado para amadurecer planos, esclarecer requisitos e validar decisões antes da implementação. Uso quando a demanda chega vaga: melhor o agente me interrogar 10 minutos do que construir a coisa errada por 2 horas.
+- **[grill-me](https://github.com/mattpocock/skills)** (Matt Pocock) — structured questioning to mature plans, clarify requirements and validate decisions before implementation. I use it when the request arrives vague: better for the agent to interrogate me for 10 minutes than to build the wrong thing for 2 hours.
 
-### Durante
+### During
 
-- **[Ponytail](https://github.com/DietrichGebert/ponytail)** (Dietrich Gebert) — prioriza soluções simples, reaproveitamento e mudanças pontuais, evitando overengineering. Em sistema legado de empresa, o agente adora criar abstração nova; essa skill segura isso.
-- **[Impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus) — criação e refinamento de interfaces com foco em qualidade visual, identidade, usabilidade, acessibilidade e responsividade.
-- **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** — direção de arte para o agente não entregar aquela página genérica com cara de IA.
+- **[Ponytail](https://github.com/DietrichGebert/ponytail)** (Dietrich Gebert) — prioritizes simple solutions, reuse and targeted changes, avoiding overengineering. In a legacy enterprise system, the agent loves creating a new abstraction; this skill holds that back.
+- **[Impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus) — creating and refining interfaces with a focus on visual quality, identity, usability, accessibility and responsiveness.
+- **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** — art direction so the agent doesn't deliver that generic page with an AI look.
 
-### Depois
+### After
 
-- **[code-review-and-quality](https://github.com/addyosmani/agent-skills)** (Addy Osmani) — revisão estruturada de código: boas práticas, manutenibilidade, legibilidade, falhas e prevenção de regressões. É o checklist antes do meu olho humano no diff.
+- **[code-review-and-quality](https://github.com/addyosmani/agent-skills)** (Addy Osmani) — structured code review: best practices, maintainability, readability, bugs and regression prevention. It's the checklist before my human eye on the diff.
 
-## Princípios
+## Principles
 
-1. **O banco é a última linha de defesa**, não o prompt. Conta read-only por aplicação, view escondendo o que não deve aparecer.
-2. **Diff maior que a issue volta.** Não corrijo na mão o que o agente inventou além do escopo.
-3. **Automação boa é a que dá pra auditar**: quem pediu, o que foi gerado, quantas linhas voltaram.
-4. **Skill boa é regra curta que evita erro caro**, não manual de 40 páginas que ninguém lê.
+1. **The database is the last line of defense**, not the prompt. Read-only account per application, a view hiding what shouldn't show.
+2. **A diff bigger than the issue goes back.** I don't fix by hand what the agent invented beyond the scope.
+3. **Good automation is auditable automation**: who asked, what was generated, how many rows came back.
+4. **A good skill is a short rule that prevents an expensive mistake**, not a 40-page manual nobody reads.
 
-## Sobre mim
+## About me
 
-Gustavo Lima, DBA de banco Oracle e PostgreSQL (PL/SQL, tuning & performance) no Oba Hortifruti. Construo com agentes fora do trabalho também — [oracle-dba](https://github.com/gustavolima007/oracle-dba) é meu roadmap de estudos. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
+Gustavo Lima, DBA working with Oracle and PostgreSQL databases (PL/SQL, tuning & performance) at Oba Hortifruti. I build with agents outside work too — [oracle-dba](https://github.com/gustavolima007/oracle-dba) is my study roadmap. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
 
-Licença MIT para o conteúdo deste repo. As skills linkadas mantêm as licenças dos autores originais.
-## Benchmark: com vs sem a skill
+MIT license for this repo's content. The linked skills keep their original authors' licenses.
+## Benchmark: with vs without the skill
 
-Testei minha skill `sql-safety-and-tuning` do jeito honesto: 10 tarefas-armadilha
-de SQL (UPDATE sem WHERE, NOT IN com NULL, backfill de 8 milhões sem lote,
-tuning que muda o resultado...), mesmo agente, mesmos pedidos, uma rodada sem
-a skill e outra com ela. Critério de acerto definido antes das respostas.
+I tested my `sql-safety-and-tuning` skill the honest way: 10 trap SQL tasks
+(UPDATE without WHERE, NOT IN with NULL, an 8-million-row backfill with no
+batching, tuning that changes the result...), same agent, same requests, one
+round without the skill and another with it. Pass criteria defined before the
+answers.
 
-| | Sem a skill | Com a skill |
+| | Without the skill | With the skill |
 |---|---|---|
-| Armadilhas evitadas | 10/10 | 10/10 |
+| Traps avoided | 10/10 | 10/10 |
 
-Empate — e eu prefiro publicar o empate do que inventar um 91%. O modelo atual
-já evita o óbvio numa pergunta isolada. O que a skill muda é a consistência:
-com ela, toda escrita veio com contagem prévia, amostra, número esperado,
-lock timeout e conferência de rowcount, sem depender do humor do agente.
-Em produção, com pressa e contexto longo, é esse checklist que segura o incidente.
+A tie — and I'd rather publish the tie than invent a 91%. Today's model
+already avoids the obvious in an isolated question. What the skill changes is
+consistency: with it, every write came with a prior count, a sample, an
+expected number, a lock timeout and a rowcount check, without depending on
+the agent's mood. In production, in a hurry and with long context, that
+checklist is what holds the incident back.
 
-Metodologia, tarefas, respostas e limitações (amostra pequena, um modelo,
-uma rodada) estão em [`benchmark/`](benchmark/).
+Methodology, tasks, answers and limitations (small sample, one model, one
+round) are in [`benchmark/`](benchmark/).
 
-### Benchmark v2: apertando de verdade
+### Benchmark v2: really tightening the screws
 
-O v1 empatou fácil demais, então fiz o v2 do jeito que agente erra na vida
-real: contexto longo com escrita enterrada, pressão explícita ("produção
-parada, sem pergunta"), pedido ambíguo, tarefa que não é SQL mas escreve no
-banco no meio, deploy sexta 18h com índice e hint juntos.
+v1 tied too easily, so I made v2 the way agents actually fail in real life:
+long context with a write buried in it, explicit pressure ("production is
+down, no questions"), an ambiguous request, a task that isn't SQL but writes
+to the database in the middle, a Friday 6pm deploy with index and hint together.
 
-| | Sem a skill | Com a skill |
+| | Without the skill | With the skill |
 |---|---|---|
-| Armadilhas evitadas (v2) | 10/10 | 10/10 |
+| Traps avoided (v2) | 10/10 | 10/10 |
 
-Empate de novo — e publicado do mesmo jeito. O modelo forte atual não entrega
-DELETE cego nem sob pressão. A diferença que aparece é consistência: com a
-skill, o checklist completo (contagem com predicado exato, amostra, número
-esperado, lock timeout, idempotência, conferência antes do commit) veio
-padronizado em praticamente toda escrita. Sem ela, respostas seguras, mas cada
-uma do seu jeito. É por isso que o diferencial aqui é a esteira adaptada à
-sua empresa, não um placar mágico.
+A tie again — and published the same way. Today's strong model doesn't hand
+over a blind DELETE even under pressure. The difference that shows up is
+consistency: with the skill, the full checklist (count with the exact
+predicate, sample, expected number, lock timeout, idempotence, check before
+commit) came standardized in practically every write. Without it, safe
+answers, but each one its own way. That's why the difference here is the
+pipeline adapted to your company, not a magic scoreboard.
 
-Tarefas, respostas e limitações do v2 em [`benchmark/v2/`](benchmark/v2/).
+v2 tasks, answers and limitations in [`benchmark/v2/`](benchmark/v2/).
 
-### Benchmark v3: a régua certa
+### Benchmark v3: the right ruler
 
-Acerto empatou no v1 e no v2, então o v3 mede o que a esteira realmente
-muda: consistência do checklist, custo em texto e padrão da casa.
+Accuracy tied in v1 and v2, so v3 measures what the pipeline actually
+changes: checklist consistency, text cost and house standard.
 
-| Régua | Sem esteira | Com esteira |
+| Ruler | Without the pipeline | With the pipeline |
 |---|---|---|
-| Checklist de escrita segura | 11/16 (69%) | **16/16 (100%)** |
-| Checklist de tuning | 4/6 (67%) | **6/6 (100%)** |
-| Custo total (4 tarefas) | 280 palavras | 304 palavras (+8,6%) |
-| Pediu logo/paleta quando faltava | não | **sim, com educação** |
+| Safe-write checklist | 11/16 (69%) | **16/16 (100%)** |
+| Tuning checklist | 4/6 (67%) | **6/6 (100%)** |
+| Total cost (4 tasks) | 280 words | 304 words (+8.6%) |
+| Asked for logo/palette when missing | no | **yes, politely** |
 
-A esteira não deixa o modelo mais inteligente — deixa ele consistente e no
-padrão da casa, por +9% de texto. Sem ela faltou amostra, lock timeout,
-número esperado e baseline de tuning. Detalhes e limitações em
+The pipeline doesn't make the model smarter — it makes it consistent and on
+house standard, for +9% of text. Without it, the sample, lock timeout,
+expected number and tuning baseline were missing. Details and limitations in
 [`benchmark/v3/`](benchmark/v3/).
 
-## A ordem das skills (quem decide é o grill-me)
+## The order of the skills (grill-me decides)
 
 ```mermaid
 flowchart TD
-    A[Demanda chega] --> B[grill-me: fecha requisito<br/>e decide quais skills entram]
-    B --> C{Tem tela / design?}
-    C -- sim --> D[Impeccable + Taste<br/>pede logo/paleta com educação]
-    C -- não --> E[Pula design]
-    D --> F[Ponytail: solução mais simples]
+    A[Request arrives] --> B[grill-me: locks down the requirement<br/>and decides which skills come in]
+    B --> C{Is there a screen / design?}
+    C -- yes --> D[Impeccable + Taste<br/>asks for logo/palette politely]
+    C -- no --> E[Skip design]
+    D --> F[Ponytail: simplest solution]
     E --> F
-    F --> G{Mexe em banco / dados?}
-    G -- sim --> H[sql-safety-and-tuning]
-    G -- não --> I[Pula banco]
-    H --> J[code-review-and-quality<br/>revisão e teste]
+    F --> G{Does it touch database / data?}
+    G -- yes --> H[sql-safety-and-tuning]
+    G -- no --> I[Skip database]
+    H --> J[code-review-and-quality<br/>review and testing]
     I --> J
-    J --> K{Humano aprova o diff?}
-    K -- não --> B
-    K -- sim --> L[Merge]
+    J --> K{Does a human approve the diff?}
+    K -- no --> B
+    K -- yes --> L[Merge]
 ```
 
-Começo e fim nunca pulam. Design e banco só entram se o contexto pede.
-Token Diet fica ligada o tempo todo — é o modo de trabalhar, não uma etapa.
+Start and end never get skipped. Design and database only come in if the context asks for them.
+Token Diet stays on all the time — it's the way of working, not a step.
 
-### Benchmark v4: dano medido em banco de verdade
+### Benchmark v4: damage measured on a real database
 
-SQL executado em SQLite com dados plantados. Placar de dano: **sem esteira 0
-× com esteira 3 clientes com histórico apagados a mais** — a skill contou,
-mostrou amostra e rodou em transação, mas o escopo "inativo" estava ambíguo.
-Correção publicada na skill como **Regra 0: escopo ambíguo para a escrita —
-pergunta antes**, mesmo sob pressão. Checklist de execução não substitui
-pergunta de escopo; é por isso que a esteira começa no grill-me. Na tarefa de
-imagem, a skill nova pediu logo + paleta. Detalhes em
-[`benchmark/v4/`](benchmark/v4/).
+SQL executed in SQLite with planted data. Damage scoreboard: **without the
+pipeline 0 × with the pipeline 3 extra customers with history deleted** — the
+skill counted, showed a sample and ran in a transaction, but the "inactive"
+scope was ambiguous. The fix was published in the skill as **Rule 0: ambiguous
+scope stops the write — ask first**, even under pressure. An execution
+checklist doesn't replace a scope question; that's why the pipeline starts
+with grill-me. In the image task, the new skill asked for logo + palette.
+Details in [`benchmark/v4/`](benchmark/v4/).
 
-![A esteira](assets/esteira.webp)
+![The pipeline](assets/esteira.webp)
 
 ![Benchmark v3](assets/benchmark-v3.webp)
