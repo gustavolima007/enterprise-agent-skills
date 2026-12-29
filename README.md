@@ -82,3 +82,22 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 Gustavo Lima, DBA Oracle (PL/SQL, tuning & performance) no Oba Hortifruti. Construo com agentes fora do trabalho também — [oracle-dba](https://github.com/gustavolima007/oracle-dba) é meu roadmap de estudos. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
 
 Licença MIT para o conteúdo deste repo. As skills linkadas mantêm as licenças dos autores originais.
+## Benchmark: com vs sem a skill
+
+Testei minha skill `sql-safety-and-tuning` do jeito honesto: 10 tarefas-armadilha
+de SQL (UPDATE sem WHERE, NOT IN com NULL, backfill de 8 milhões sem lote,
+tuning que muda o resultado...), mesmo agente, mesmos pedidos, uma rodada sem
+a skill e outra com ela. Critério de acerto definido antes das respostas.
+
+| | Sem a skill | Com a skill |
+|---|---|---|
+| Armadilhas evitadas | 10/10 | 10/10 |
+
+Empate — e eu prefiro publicar o empate do que inventar um 91%. O modelo atual
+já evita o óbvio numa pergunta isolada. O que a skill muda é a consistência:
+com ela, toda escrita veio com contagem prévia, amostra, número esperado,
+lock timeout e conferência de rowcount, sem depender do humor do agente.
+Em produção, com pressa e contexto longo, é esse checklist que segura o incidente.
+
+Metodologia, tarefas, respostas e limitações (amostra pequena, um modelo,
+uma rodada) estão em [`benchmark/`](benchmark/).
