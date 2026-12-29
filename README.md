@@ -4,7 +4,21 @@
 
 **Agente sem regra em banco de produção é incidente esperando acontecer.**
 
-Sou DBA Oracle e trabalho com agentes de IA em equipe no dia a dia. Este repositório é minha curadoria de skills que eu realmente uso no trabalho — com anotação de quando cada uma entra no fluxo, e não só uma lista de links. A skill de SQL seguro é minha, escrita a partir do que vejo em produção.
+Sou DBA, trabalho com banco Oracle e PostgreSQL e com agentes de IA em equipe no dia a dia. O **Enterprise Agent Skills** é um **pacote**: várias skills trabalhando juntas numa esteira de desenvolvimento, cada uma entrando no seu momento — não é uma skill solta nem uma lista de links.
+
+O pacote junta skills que eu criei com skills de outros autores que eu uso e recomendo, com crédito:
+
+| Skill | Papel na esteira | Autor |
+|---|---|---|
+| grill-me | Abre a demanda, fecha o requisito e decide quais skills entram | Matt Pocock |
+| Ponytail | Solução mais simples, sem overengineering | Dietrich Gebert |
+| Impeccable + Taste | Design e direção de arte quando tem tela | Paul Bakaus / Leonxlnx |
+| enterprise-image-generation | Imagem no padrão da marca: pede logo/paleta, confere cada letra | **minha** |
+| sql-safety-and-tuning | Escrita segura e tuning sem mudar o resultado | **minha** |
+| code-review-and-quality | Revisão e teste antes do merge | Addy Osmani |
+| Token Diet | Economia de tokens ligada o tempo todo | minha adaptação |
+
+Duas skills do pacote são minhas — a de SQL e a de imagem — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
 
 ## O diferencial: a esteira, não a skill solta
 
@@ -64,13 +78,17 @@ outra empresa não copia com um `npx`.
 npx skills add gustavolima007/enterprise-agent-skills
 ```
 
-## Minha skill
+## Minhas skills dentro do pacote
 
 ### [sql-safety-and-tuning](skills/sql-safety-and-tuning/SKILL.md) — criada por mim
 
 Escrita segura em banco e tuning sem mudar o resultado. Sem `WHERE` não roda; antes de escrever, contar as linhas com o mesmo predicado, olhar uma amostra e declarar quantas linhas espera afetar. Tuning que muda o resultado não é tuning, é bug com performance.
 
 Nasceu do meu trabalho como DBA: a maioria dos incidentes de banco não é exótica, é um `UPDATE` sem `WHERE` ou um tuning que duplicou linha em join. Também contribuí ela para o [caiolombello/skills](https://github.com/caiolombello/skills/pull/23).
+
+### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — criada por mim
+
+Minha skill de imagem dentro do pacote: pede logo/paleta/manual da marca antes de gerar, confirma claro/escuro e formal/divertido, prefere modelo local open source (tipo FLUX Klein no ComfyUI, custo zero de token) quando tem, e confere cada palavra e número antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
 
 ## Skills que eu uso e recomendo
 
@@ -85,7 +103,6 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 - **[Ponytail](https://github.com/DietrichGebert/ponytail)** (Dietrich Gebert) — prioriza soluções simples, reaproveitamento e mudanças pontuais, evitando overengineering. Em sistema legado de empresa, o agente adora criar abstração nova; essa skill segura isso.
 - **[Impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus) — criação e refinamento de interfaces com foco em qualidade visual, identidade, usabilidade, acessibilidade e responsividade.
 - **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** — direção de arte para o agente não entregar aquela página genérica com cara de IA.
-- **[enterprise-image-generation](skills/enterprise-image-generation/SKILL.md)** — minha skill de imagem: pede logo/paleta com educação, gera banner, diagrama e gráfico no padrão da casa (modelo local open source, tipo FLUX Klein no ComfyUI, custo zero de token) e confere cada letra antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
 
 ### Depois
 
@@ -100,7 +117,7 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 
 ## Sobre mim
 
-Gustavo Lima, DBA Oracle (PL/SQL, tuning & performance) no Oba Hortifruti. Construo com agentes fora do trabalho também — [oracle-dba](https://github.com/gustavolima007/oracle-dba) é meu roadmap de estudos. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
+Gustavo Lima, DBA de banco Oracle e PostgreSQL (PL/SQL, tuning & performance) no Oba Hortifruti. Construo com agentes fora do trabalho também — [oracle-dba](https://github.com/gustavolima007/oracle-dba) é meu roadmap de estudos. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
 
 Licença MIT para o conteúdo deste repo. As skills linkadas mantêm as licenças dos autores originais.
 ## Benchmark: com vs sem a skill
