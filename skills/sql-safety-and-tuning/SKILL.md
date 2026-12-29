@@ -1,9 +1,11 @@
 ---
 name: sql-safety-and-tuning
 description: Use when writing, reviewing, or running SQL that changes data (UPDATE, DELETE, MERGE, backfill) or when tuning a slow query. Not for schema migrations — use database-migrations.
----
+- --
 
 # SQL Safety and Tuning
+
+> Author: Gustavo Lima ([@gustavolima007](https://github.com/gustavolima007)) — part of the [Enterprise Agent Skills](https://github.com/gustavolima007/enterprise-agent-skills) pack. Canonical source: https://github.com/gustavolima007/sql-safety-and-tuning · MIT license, keep this attribution.
 
 Most production database incidents are not exotic. They are an `UPDATE` without a
 `WHERE`, a `DELETE` that matched more rows than expected, or a "tuning" change
