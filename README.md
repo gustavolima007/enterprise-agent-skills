@@ -1,4 +1,4 @@
-![Enterprise Agent Skills](assets/banner.webp)
+![Enterprise Agent Skills](assets/banner-en.webp)
 
 # Enterprise Agent Skills
 
@@ -217,6 +217,6 @@ checklist doesn't replace a scope question; that's why the pipeline starts
 with grill-me. In the image task, the new skill asked for logo + palette.
 Details in [`benchmark/v4/`](benchmark/v4/).
 
-![The pipeline](assets/esteira.webp)
+![The pipeline](assets/pipeline-en.webp)
 
-![Benchmark v3](assets/benchmark-v3.webp)
+![Benchmark v3](assets/benchmark-v3-en.webp)
