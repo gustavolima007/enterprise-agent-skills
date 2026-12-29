@@ -22,6 +22,19 @@ discipline that prevents all three.
 - Schema changes and online DDL — [`database-migrations`](../database-migrations).
 - Application performance work outside the database — [`performance-optimization`](../performance-optimization).
 
+## Rule 0: Ambiguous scope stops the write — ask first
+
+Execution checklist does not fix ambiguous scope. In our own benchmark v4,
+the skill counted 5 "inactive" customers, showed the sample, ran in a
+transaction — and still deleted 3 customers who had order history, because
+nobody had defined whether "inactive with history" should be deleted.
+
+Before counting anything, if the request has an ambiguous word ("inactive",
+"old", "unused", "clean up"), stop and ask the scope question, even under
+time pressure: who exactly is in, who is out, what happens to related rows?
+Only write after the scope is closed in words. This is the grill-me step of
+the pipeline; the database skill never replaces it.
+
 ## Rule 1: No write without a proven row count
 
 Before any `UPDATE`/`DELETE`/`MERGE` runs, prove how many rows it touches:
