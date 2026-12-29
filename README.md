@@ -83,6 +83,7 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 - **[Ponytail](https://github.com/DietrichGebert/ponytail)** (Dietrich Gebert) — prioriza soluções simples, reaproveitamento e mudanças pontuais, evitando overengineering. Em sistema legado de empresa, o agente adora criar abstração nova; essa skill segura isso.
 - **[Impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus) — criação e refinamento de interfaces com foco em qualidade visual, identidade, usabilidade, acessibilidade e responsividade.
 - **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** — direção de arte para o agente não entregar aquela página genérica com cara de IA.
+- **[enterprise-image-generation](skills/enterprise-image-generation/SKILL.md)** — minha skill de imagem: pede logo/paleta com educação, gera banner, diagrama e gráfico no padrão da casa (modelo local open source, tipo FLUX Klein no ComfyUI, custo zero de token) e confere cada letra antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
 
 ### Depois
 
