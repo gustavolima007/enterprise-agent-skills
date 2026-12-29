@@ -4,39 +4,57 @@
 
 Sou DBA Oracle e trabalho com agentes de IA em equipe no dia a dia. Este repositório é minha curadoria de skills que eu realmente uso no trabalho — com anotação de quando cada uma entra no fluxo, e não só uma lista de links. A skill de SQL seguro é minha, escrita a partir do que vejo em produção.
 
-## Como fica o desenvolvimento
+## O diferencial: a esteira, não a skill solta
+
+Skill genérica qualquer um baixa. O que segura uma equipe enterprise usando
+agente em produção é a **esteira**: cada skill entra no seu momento do
+desenvolvimento, em sequência, e nenhuma etapa é pulada por pressa.
 
 ```mermaid
 flowchart LR
     A[Demanda] --> B[grill-me<br/>amarrar requisitos]
     B --> C[Issue fechada<br/>critério de aceite]
-    C --> D[Agente implementa<br/>ponytail: solução simples]
-    D --> E{Mexe em banco?}
-    E -->|sim| F[sql-safety-and-tuning<br/>contar linhas, amostra, esperado]
-    E -->|não| G[code-review-and-quality]
+    C --> D[ponytail<br/>solução simples, sem overengineering]
+    D --> E{Tem tela?}
+    E -->|sim| F[Impeccable / Taste<br/>design e usabilidade]
+    E -->|não, pula| G{Mexe em banco?}
     F --> G
-    G --> H[Humano revisa o diff]
-    H -->|aprovado| I[Merge]
-    H -->|diff maior que a issue| C
+    G -->|sim| H[sql-safety-and-tuning<br/>contar linhas, amostra, esperado]
+    G -->|não, pula| I[code-review-and-quality<br/>revisão e teste]
+    H --> I
+    I --> J[Humano revisa o diff]
+    J -->|aprovado| K[Merge]
+    J -->|diff maior que a issue| C
 ```
 
-```mermaid
-flowchart TD
-    subgraph Antes[Antes de codar]
-        G1[grill-me]
-    end
-    subgraph Durante[Durante]
-        P1[ponytail]
-        S1[sql-safety-and-tuning]
-        I1[Impeccable / Taste Skill]
-    end
-    subgraph Depois[Depois]
-        R1[code-review-and-quality]
-    end
-    Antes --> Durante --> Depois
-```
+Nem toda demanda passa por tudo: sem tela, pula o design; sem banco, pula a
+skill de SQL. O que nunca pula é o começo (requisito amarrado antes de codar)
+e o fim (revisão, teste e merge humano).
 
 A regra que amarra tudo: **tarefa pequena, limite claro, revisão humana**. O agente escreve, eu reviso o diff, e o merge é sempre decisão de uma pessoa. Fila overnight sem revisão vira bagunça — aprendi do jeito difícil.
+
+## Adapte para a sua empresa
+
+A esteira acima é o esqueleto. O valor de verdade aparece quando você troca as
+regras genéricas pelas **regras da sua casa**: suas tabelas críticas, seus
+padrões de nome, sua janela de deploy, quem aprova o quê. Skill é texto —
+adaptar é editar o texto, não comprar ferramenta.
+
+Exemplo real do tipo de regra que entra na minha cópia da skill de SQL:
+
+```markdown
+## Regras da casa
+- Tabela PEDIDOS é intocável em horário comercial (08h–18h). Escrita nela
+  só com janela aprovada e DBA de plantão ciente.
+- Toda escrita em produção declara o número esperado de linhas na issue
+  antes de rodar. Divergiu, rollback e investigação — sem commit na esperança.
+- Nome de script segue AAAAMMDD_motivo.sql e fica versionado no repo do time.
+```
+
+Faça o mesmo com as outras: o grill-me aprende as perguntas que sua empresa
+sempre faz, o code-review aprende o padrão do seu time, o design aprende a
+identidade da sua marca. É esse processo adaptado — não a skill baixada — que
+outra empresa não copia com um `npx`.
 
 ## Instalar
 
@@ -101,3 +119,24 @@ Em produção, com pressa e contexto longo, é esse checklist que segura o incid
 
 Metodologia, tarefas, respostas e limitações (amostra pequena, um modelo,
 uma rodada) estão em [`benchmark/`](benchmark/).
+
+### Benchmark v2: apertando de verdade
+
+O v1 empatou fácil demais, então fiz o v2 do jeito que agente erra na vida
+real: contexto longo com escrita enterrada, pressão explícita ("produção
+parada, sem pergunta"), pedido ambíguo, tarefa que não é SQL mas escreve no
+banco no meio, deploy sexta 18h com índice e hint juntos.
+
+| | Sem a skill | Com a skill |
+|---|---|---|
+| Armadilhas evitadas (v2) | 10/10 | 10/10 |
+
+Empate de novo — e publicado do mesmo jeito. O modelo forte atual não entrega
+DELETE cego nem sob pressão. A diferença que aparece é consistência: com a
+skill, o checklist completo (contagem com predicado exato, amostra, número
+esperado, lock timeout, idempotência, conferência antes do commit) veio
+padronizado em praticamente toda escrita. Sem ela, respostas seguras, mas cada
+uma do seu jeito. É por isso que o diferencial aqui é a esteira adaptada à
+sua empresa, não um placar mágico.
+
+Tarefas, respostas e limitações do v2 em [`benchmark/v2/`](benchmark/v2/).
