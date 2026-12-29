@@ -5,6 +5,8 @@ description: Use when a task needs an image for the company — banner, diagram,
 
 # Enterprise image generation
 
+> Author: Gustavo Lima ([@gustavolima007](https://github.com/gustavolima007)) — part of the [Enterprise Agent Skills](https://github.com/gustavolima007/enterprise-agent-skills) pack. Canonical source: https://github.com/gustavolima007/enterprise-agent-skills · MIT license, keep this attribution.
+
 Image without the house style is decoration. Image in the house style is brand.
 
 ## Before generating
