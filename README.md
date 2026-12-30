@@ -225,7 +225,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.2.2** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+This package: **v1.2.3** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -234,7 +234,7 @@ This package: **v1.2.2** — 2026-12-30. Versions and releases are always in Eng
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.0.0 | 2026-12-30 |
+| sql-safety-and-tuning | gustavolima007 | v1.1.3 | 2026-12-30 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 ## Install
@@ -266,7 +266,7 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 ### Pinned versions (verified upstream)
 | Skill | Source (`owner/repo@pin`) | Pin type |
 | --- | --- | --- |
-| `sql-safety-and-tuning` | `gustavolima007/sql-safety-and-tuning@v1.0.0` | tag |
+| `sql-safety-and-tuning` | `gustavolima007/sql-safety-and-tuning@v1.1.3` | tag |
 | `grill-me` | `mattpocock/skills@v1.3.2` | tag |
 | `ponytail` | `DietrichGebert/ponytail@v5.4.0` | tag |
 | `impeccable` | `pbakaus/impeccable@skill-v4.13.22` | tag |
@@ -277,4 +277,4 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 
 Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 ### Versioning
-Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.2.2**.
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.2.3**.
