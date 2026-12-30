@@ -27,7 +27,7 @@ Pinned, reproducible alternative: `./install.sh` (Linux/macOS) or `.\install.ps1
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.1 | 2026-12-30 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.2 | 2026-12-30 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 
@@ -80,6 +80,7 @@ Fork it, then edit the company layer only: stack, naming, review bar and data ru
 
 ## Versions
 
+- **v1.2.6** — sql-safety-and-tuning pin updated to v1.2.2 (abort on re-validation error; restore session settings on every exit).
 - **v1.2.5** — slimmed EN/PT READMEs (~150 lines), badges kept, detailed benchmarks moved to [benchmark/README.md](benchmark/README.md), sql-safety-and-tuning pin updated to v1.2.1.
 - **v1.2.4** — previous package release.
 - **v1.2.3** — plugin metadata alignment.
