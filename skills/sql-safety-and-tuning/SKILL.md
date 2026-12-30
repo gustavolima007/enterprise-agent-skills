@@ -45,7 +45,7 @@ SET LOCK_TIMEOUT 2000;
 IF @@TRANCOUNT > 0 OR (@@OPTIONS & 2) = 2
     THROW 51000, 'Caller-owned or implicit transaction: refusing to run.', 1;
 DECLARE @Cutoff datetime2 = '2026-01-01';
--- Freeze keys AND the approved predicate/sample values, so Phase B detects any
+-- Frozen scope: #ApprovedKeys is the entire approved scope — freeze keys AND the approved predicate/sample values; rows that become eligible after Phase A are NOT included and need a fresh preview and approval. Phase B joins only #ApprovedKeys, never re-runs the eligibility predicate, and detects any
 -- change since approval — including a sample row that changed but still
 -- satisfies the predicate.
 SELECT Id, Status AS ApprovedStatus, CreatedAt AS ApprovedCreatedAt
