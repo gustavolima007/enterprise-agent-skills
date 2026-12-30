@@ -225,7 +225,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.2.3** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+This package: **v1.2.4** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -252,13 +252,13 @@ Verify afterwards with `npx skills list -g`. Attribution and license for each ve
 `install.sh` / `install.ps1` remain as the alternative that installs each skill straight from its upstream repo, at the **pinned versions** in the table below — no unpinned "latest". macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.2/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.4/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.2/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.4/install.ps1)))
 ```
 
 Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -y` per skill. Extra arguments are passed through, e.g. `bash install.sh -a claude-code` or `.\install.ps1 -a claude-code` from a clone. Verify afterwards with `npx skills list -g`.
@@ -277,4 +277,4 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 
 Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 ### Versioning
-Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.2.3**.
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.2.4**.
