@@ -1,58 +1,60 @@
-# Visual pattern check
+# Visual pattern check — before delivering any screen
 
-Run this before delivering any screen change. It exists because visual rework
-("the table overflows on my screen", "this doesn't look like the other screens")
-is the most common kind of rework in enterprise front-ends, and almost all of
-it is preventable by comparing against what already exists. This file ships
-inside the `enterprise-agent-skills` skill (`references/`), so it is available
-wherever the skill is installed.
+Enterprise apps already have a pattern: the other screens. A new or changed
+screen must look like it belongs to the same app, on desktop and on a phone.
+This file ships inside the `enterprise-agent-skills` skill (`references/`), so
+it is available wherever the skill is installed.
 
-## 1. Reference screen first
+## 1. At the request
 
-- [ ] Before editing, search for a similar existing screen (same kind of
-      listing/form/detail) and record it as the reference (route or file path)
-      in the delivery note. No reference found? Say so explicitly — do not
-      invent a pattern silently.
+- [ ] Search for a similar existing screen (same kind of listing/form/detail)
+      **before editing** and record it as the reference (route or file path).
+      None found? Say so explicitly — do not invent a pattern silently.
 - [ ] Inventory the components and tokens that screen uses (table, filters,
       pagination, buttons, spacing, typography) and reuse them. A new
       component needs a reason the existing ones cannot cover.
-- [ ] Header, filters, actions, table and footer follow the reference's
-      structure and order, unless the task explicitly changes them.
+- [ ] Reproduce the request on a desktop-width window AND a phone-width
+      window. Note what actually breaks, not what you assume.
+- [ ] If the pattern is ambiguous (two siblings look different), ask which one
+      is the reference instead of picking silently.
 
-## 2. Table behavior
+## 2. In the code
 
-- [ ] At desktop width, columns match the reference: same density, alignment
-      (numbers right, text left), truncation with tooltip where the reference
-      truncates.
-- [ ] At an intermediate width (half-screen / split window, ~900px), the table
-      scrolls horizontally **inside its container** — the page itself never
-      scrolls sideways, and no column is silently cut off.
-- [ ] On phone width, the table follows whatever the reference does (scroll,
-      cards, or priority columns) — not a new invention.
+- [ ] Reuse the reference screen's components (table, filters, pagination,
+      cards, buttons). A hand-rolled table where a component exists is the
+      usual cause of "looks different on my screen".
+- [ ] Tables scroll horizontally **inside their container** — never the page,
+      never a silently cut-off column. Test an intermediate width too
+      (half-screen / split window, ~900px), not only full desktop and phone.
 - [ ] Long content (names, descriptions, codes) tested with realistic worst
       case, not just short seed data.
-
-## 3. States and controls
-
+- [ ] Selectors/menus use the design system's component, not the browser's
+      native menu where the system has its own (native menus ignore the app's
+      theme and break visual parity). Check the reference screen first.
 - [ ] Loading, empty, error and no-permission states exist and match the
       reference's treatment.
-- [ ] Filters, sorting and pagination actually work — click them, don't just
-      render them. Validate each action through to its result, not only that
-      the screen loads.
+
+## 3. Before delivering
+
+- [ ] Side-by-side: open the reference screen and the changed screen at the
+      same widths — desktop and phone — and compare headers, spacing, type,
+      buttons, table density and alignment (numbers right, text left).
+- [ ] There and back: navigate away and return; filters/state and the result
+      are what the user expects on return.
 - [ ] Open the controls — menus, selects, date pickers, modals, tooltips — on
-      desktop **and** phone: they must not overflow the viewport, hide behind
-      other elements, or become untappable.
-- [ ] Side-by-side, there and back: compare the changed screen with the
-      reference on desktop and phone, navigate away and return, and confirm
-      the result (filters/state) is what the user expects on return.
-- [ ] Keyboard: tab order reaches every control; focus is visible.
+      desktop **and** phone: no viewport overflow, nothing hidden behind other
+      elements, nothing untappable. Keyboard: tab order reaches every control
+      and focus is visible.
+- [ ] Exercise the main interaction (filter, sort, paginate, submit) at both
+      widths, validating each action through to its result — not only that
+      the screen loads. Console clean.
 
 ## 4. When there is no sibling screen
 
 A genuinely new kind of screen still follows the design system's tokens
 (spacing scale, colors, type ramp) and the app shell's layout. State in the
-delivery note that no reference existed and which tokens/components were used,
-so the next screen can use this one as its reference.
+delivery note that no reference existed and which tokens/components were
+used, so the next screen can use this one as its reference.
 
 ## 5. Data validation
 
@@ -66,7 +68,7 @@ so the next screen can use this one as its reference.
 
 ## 6. Delivery note
 
-Separate, explicitly:
+Record the reference screen and the states checked, separating explicitly:
 
 - **Real**: checked against the real application/data (say which environment).
 - **Simulated**: mock data, stubs, or a local stand-in — and what that leaves
