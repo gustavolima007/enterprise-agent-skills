@@ -116,7 +116,7 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 
 ## Alterando uma tela existente
 
-Quando uma alteração precisa seguir o padrão visual de outra tela, passe por [docs/visual-pattern-check.md](docs/visual-pattern-check.md) antes: nomeie a tela de referência, reuse os componentes e variantes dela e compare o resultado lado a lado antes de considerar o trabalho pronto.
+Quando uma alteração precisa seguir o padrão visual de outra tela, passe por [docs/visual-pattern-check.md](docs/visual-pattern-check.md) antes: nomeie a tela de referência, reuse os componentes e variantes dela e compare o resultado lado a lado antes de considerar o trabalho pronto. Vai estender um produto existente ou montar uma POC autônoma dele? A seção 4 desse doc separa extensão, redesign e interface nova, e pede uma interação principal conferida no navegador em largura de desktop e de celular antes da entrega.
 
 ## Sobre mim
 

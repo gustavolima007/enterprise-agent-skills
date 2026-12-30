@@ -21,3 +21,21 @@ When a screen has to look like another one, "follow the same pattern" is easy to
 - [ ] Check alignment and button heights, keyboard focus, and how it fits on a phone-sized screen.
 
 If something doesn't match, fix it before calling the work done. "Close enough" is how the drift starts.
+
+## 4. Extensions and standalone POCs in an existing product
+
+Classify the work before designing anything:
+
+- **Extension** — a new screen or feature inside an existing product. It inherits the product's patterns; it is not a chance to invent a new look.
+- **Redesign** — changing the look or behaviour of an existing screen. The reference is the approved direction, and every deliberate departure from the current screen is named up front.
+- **New interface** — no existing product pattern to inherit. The design skills lead, and the reference is whatever direction was agreed for the new surface.
+
+For an extension or a standalone POC:
+
+- [ ] Start from a representative screen of the product — one that already shows the header, controls, and states the new work needs — and name it as the reference (section 1).
+- [ ] Reuse that screen's components, tokens, spacing, and states. When the product code is available, copy from the code, not from memory or a screenshot alone.
+- [ ] A standalone POC (for example, a single HTML file) cannot import the app's components, so reproduce the patterns inside the artifact itself: the same tokens, spacing, and selector/option/loading states, taken from the reference screen.
+- [ ] Once the classification and reference are settled, implement directly. Ask only about a decision that would change the result — scope, reference, or behaviour — not about pattern choices the reference already answers.
+- [ ] Before delivery, open the result in the browser and exercise at least one main interaction at desktop and phone widths: open the selector, choose an option, watch the loading or selected state, and compare against the reference.
+- [ ] In the delivery note, record the reference screen and the states you checked. If a state could not be checked, say so instead of implying it was.
+

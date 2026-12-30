@@ -118,7 +118,7 @@ Curation with credit to the authors — the content is theirs; here is my note o
 
 ## Changing an existing screen
 
-When a change has to follow the visual pattern of another screen, run through [docs/visual-pattern-check.md](docs/visual-pattern-check.md) first: name the reference screen, reuse its components and variants, and compare the result side by side before calling it done.
+When a change has to follow the visual pattern of another screen, run through [docs/visual-pattern-check.md](docs/visual-pattern-check.md) first: name the reference screen, reuse its components and variants, and compare the result side by side before calling it done. Extending an existing product or building a standalone POC for it? Section 4 of that doc separates extension, redesign, and new interface, and asks for one main interaction checked in the browser at desktop and phone widths before delivery.
 
 ## About me
 
