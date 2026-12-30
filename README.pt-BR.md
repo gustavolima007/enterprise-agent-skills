@@ -217,7 +217,7 @@ imagem, a skill nova pediu logo + paleta. Detalhes em
 
 ## Skill versions
 
-Este pacote: **v1.1.0** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
+Este pacote: **v1.1.1** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -232,7 +232,7 @@ Este pacote: **v1.1.0** — 2026-12-30. Versões e releases são sempre em ingl�
  
 ## Instalação
 
-Um comando só instala **todas** as skills deste repo — as 8 skills vendorizadas slim em `skills/` (sem assets pesados) mais a `enterprise-image-generation`, 9 no total. Requer Node.js / `npx` no PATH; a instalação é global (`-g`) e não interativa (`-y`):
+Um comando só instala **todas** as skills deste repo — as 8 skills vendorizadas slim em `skills/` (sem assets pesados), mais a `grilling` (dependência que a `grill-me` chama) e a `enterprise-image-generation`, 10 no total. Requer Node.js / `npx` no PATH; a instalação é global (`-g`) e não interativa (`-y`):
 
 ```bash
 npx skills add gustavolima007/enterprise-agent-skills --skill '*' -g -y
@@ -245,13 +245,13 @@ Confira depois com `npx skills list -g`. A atribuição e a licença de cada ski
 O `install.sh` / `install.ps1` continuam como alternativa: instalam cada skill direto do repo upstream, nas **versões fixadas (pin)** da tabela abaixo — nada de "latest" solto. macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.1/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.1/install.ps1)))
 ```
 
 Os dois scripts rodam um `npx skills add owner/repo@<pin> --skill <nome> -g -y` fixado por skill. Argumentos extras são repassados, ex.: `bash install.sh -a claude-code` ou `.\install.ps1 -a claude-code` a partir de um clone. Confira depois com `npx skills list -g`.
@@ -273,4 +273,4 @@ Os nomes das skills foram conferidos no frontmatter do `SKILL.md` de cada upstre
  
 ### Versionamento
  
-Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.1.0**.
+Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.1.1**.

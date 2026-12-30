@@ -221,7 +221,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.1.0** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+This package: **v1.1.1** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -235,7 +235,7 @@ This package: **v1.1.0** — 2026-12-30. Versions and releases are always in Eng
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 ## Install
 
-One command installs **all** skills in this repo — the 8 slim vendored skills in `skills/` (no heavy assets) plus `enterprise-image-generation`, 9 in total. Requires Node.js / `npx` on PATH; the install is global (`-g`) and non-interactive (`-y`):
+One command installs **all** skills in this repo — the 8 slim vendored skills in `skills/` (no heavy assets), plus `grilling` (the dependency `grill-me` calls) and `enterprise-image-generation`, 10 in total. Requires Node.js / `npx` on PATH; the install is global (`-g`) and non-interactive (`-y`):
 
 ```bash
 npx skills add gustavolima007/enterprise-agent-skills --skill '*' -g -y
@@ -248,13 +248,13 @@ Verify afterwards with `npx skills list -g`. Attribution and license for each ve
 `install.sh` / `install.ps1` remain as the alternative that installs each skill straight from its upstream repo, at the **pinned versions** in the table below — no unpinned "latest". macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.1/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.1/install.ps1)))
 ```
 
 Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -y` per skill. Extra arguments are passed through, e.g. `bash install.sh -a claude-code` or `.\install.ps1 -a claude-code` from a clone. Verify afterwards with `npx skills list -g`.
@@ -273,4 +273,4 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 
 Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 ### Versioning
-Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.1.0**.
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.1.1**.
