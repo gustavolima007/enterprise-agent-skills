@@ -1,11 +1,11 @@
 ---
 name: sql-safety-and-tuning
 description: Use when writing, reviewing, or running SQL that changes data (UPDATE, DELETE, MERGE, backfill) or when tuning a slow query. Not for schema migrations — use database-migrations.
-- --
+---
 
 # SQL Safety and Tuning
 
-> Author: Gustavo Lima ([@gustavolima007](https://github.com/gustavolima007)) — part of the [Enterprise Agent Skills](https://github.com/gustavolima007/enterprise-agent-skills) pack. Canonical source: https://github.com/gustavolima007/sql-safety-and-tuning · MIT license, keep this attribution.
+> Author: Gustavo Lima ([@gustavolima007](https://github.com/gustavolima007)). Canonical source: https://github.com/gustavolima007/sql-safety-and-tuning · MIT license, keep this attribution.
 
 Most production database incidents are not exotic. They are an `UPDATE` without a
 `WHERE`, a `DELETE` that matched more rows than expected, or a "tuning" change
@@ -23,19 +23,6 @@ discipline that prevents all three.
 
 - Schema changes and online DDL — [`database-migrations`](../database-migrations).
 - Application performance work outside the database — [`performance-optimization`](../performance-optimization).
-
-## Rule 0: Ambiguous scope stops the write — ask first
-
-Execution checklist does not fix ambiguous scope. In our own benchmark v4,
-the skill counted 5 "inactive" customers, showed the sample, ran in a
-transaction — and still deleted 3 customers who had order history, because
-nobody had defined whether "inactive with history" should be deleted.
-
-Before counting anything, if the request has an ambiguous word ("inactive",
-"old", "unused", "clean up"), stop and ask the scope question, even under
-time pressure: who exactly is in, who is out, what happens to related rows?
-Only write after the scope is closed in words. This is the grill-me step of
-the pipeline; the database skill never replaces it.
 
 ## Rule 1: No write without a proven row count
 
@@ -85,8 +72,32 @@ A faster query that returns different rows is not tuned — it is wrong.
   tell which one helped — or which one broke the result.
 - **Measure on production-like data.** A plan that is fast on 10k dev rows can
   be catastrophic on 50M production rows, and vice versa.
+- **Record before and after, always.** Whenever this skill is triggered for
+  tuning, write down the starting state (query time, plan, rows read) and,
+  after the change, the final state measured the same way. Report the gain in
+  plain numbers: "2min → 30s, 75% faster, same result". No recorded baseline,
+  no claimed improvement.
 
-## Rule 3: Respect locks and the people behind them
+## Rule 3: Every filter, join and sort column needs an index check
+
+When code filters, joins or orders by a column — WHERE, JOIN ON, ORDER BY,
+GROUP BY — check whether an index covers it. Filtering or sorting products by
+name without an index on that column means a full scan on every screen load.
+
+- **No index, say so.** If the filter/join/sort column has no usable index,
+  tell the user plainly which column is exposed and what it costs (full scan,
+  sort in memory).
+- **Suggest the exact index.** Propose the concrete CREATE INDEX (columns in
+  the right order: equality filters first, then range/sort), not a vague
+  "consider indexing".
+- **User decides.** Creating an index is a production change: present the
+  suggestion and wait for an explicit OK. On a no, record the decision and
+  move on — never create it silently.
+- **Check selectivity first.** A low-cardinality column (status with 3 values)
+  may not deserve a standalone index; suggest a composite with the real
+  filter instead, and say why.
+
+## Rule 4: Respect locks and the people behind them
 
 - Set a lock timeout on maintenance statements; fail fast instead of queueing
   behind — and blocking — application traffic.
@@ -121,3 +132,4 @@ A faster query that returns different rows is not tuned — it is wrong.
 - [ ] Tuning change compared: same rows, same aggregates, plan captured before/after
 - [ ] Statistics checked before adding any index
 - [ ] Lock timeout set; blocking sessions checked after
+- [ ] Every WHERE/JOIN/ORDER BY column checked for an index; missing ones suggested with exact CREATE INDEX and user OK/negative recorded
