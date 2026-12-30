@@ -1,0 +1,25 @@
+{
+  "name": "enterprise-agent-skills",
+  "version": "1.2.2",
+  "description": "Agent skills for enterprise database and platform work, built and used daily by an Oracle and PostgreSQL DBA. Includes SQL safety and tuning, Oracle DBA operations, incident response, and related enterprise workflows.",
+  "author": {
+    "name": "Gustavo Lima",
+    "url": "https://github.com/gustavolima007"
+  },
+  "homepage": "https://github.com/gustavolima007/enterprise-agent-skills",
+  "repository": "https://github.com/gustavolima007/enterprise-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "database",
+    "dba",
+    "oracle",
+    "postgresql",
+    "sql",
+    "enterprise"
+  ],
+  "category": "Database",
+  "skills": [
+    "skills/"
+  ]
+}
