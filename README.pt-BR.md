@@ -2,6 +2,8 @@
 
 # Enterprise Agent Skills
 
+[![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
+
 [English](README.md) | **Português**
 
 **Agente sem regra em banco de produção é incidente esperando acontecer.**
