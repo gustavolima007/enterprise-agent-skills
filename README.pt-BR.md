@@ -17,12 +17,12 @@ O pacote junta skills que eu criei com skills de outros autores que eu uso e rec
 | grill-me | Abre a demanda, fecha o requisito e decide quais skills entram | Matt Pocock |
 | Ponytail | Solução mais simples, sem overengineering | Dietrich Gebert |
 | Impeccable + Taste | Design e direção de arte quando tem tela | Paul Bakaus / Leonxlnx |
-| enterprise-image-generation | Imagem no padrão da marca: pede logo/paleta, confere cada letra | **minha** |
+| [imagegen (Firzus)](https://github.com/Firzus/agent-skills) | Imagem no padrão da marca: pede logo/paleta, confere cada letra | Firzus |
 | sql-safety-and-tuning | Escrita segura e tuning sem mudar o resultado | **minha** |
 | code-review-and-quality | Revisão e teste antes do merge | Addy Osmani |
-| Token Diet | Economia de tokens ligada o tempo todo | minha adaptação |
+| Token Diet | Economia de tokens ligada o tempo todo | [Kulaxyz](https://github.com/Kulaxyz/token-diet) |
 
-Duas skills do pacote são minhas — a de SQL e a de imagem — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
+Só a skill de SQL do pacote é minha — a de imagem é do Firzus — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
 
 ## O diferencial: a esteira, não a skill solta
 
