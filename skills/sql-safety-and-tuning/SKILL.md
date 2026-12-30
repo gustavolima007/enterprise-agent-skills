@@ -1,7 +1,7 @@
 ---
 name: sql-safety-and-tuning
 metadata:
-  version: "1.2.0"
+  version: "1.2.5"
 description: Use when writing, reviewing, or tuning SQL, EF Core LINQ, or stored procedures, especially before data-changing statements in production — preview counts, approval-gated writes, batch safely, and tune without changing results.
 ---
 
@@ -75,7 +75,7 @@ DECLARE @StillValid int;
 SELECT @StillValid = COUNT(*)
 FROM dbo.Orders o WITH (UPDLOCK, HOLDLOCK)
 JOIN #ApprovedKeys k ON k.Id = o.Id
-WHERE o.Status = k.ApprovedStatus          -- exact approved values, not just
+WHERE CAST(o.Status AS varbinary(max)) = CAST(k.ApprovedStatus AS varbinary(max)) -- binary-exact (plain = under a CI collation also matches case/trailing-space variants)          -- exact approved values, not just
 -- Compare approved values exactly: a case-insensitive collation treats ABC = abc (and trailing spaces) as equal. For strings compare with a binary collation (e.g. COLLATE Latin1_General_BIN2) plus DATALENGTH, or hash the approved values in Phase A and compare hashes.
   AND o.CreatedAt = k.ApprovedCreatedAt;   -- still satisfying the predicate
 IF @StillValid <> @ApprovedCount
