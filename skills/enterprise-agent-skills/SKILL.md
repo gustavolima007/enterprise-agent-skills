@@ -1,0 +1,24 @@
+---
+name: enterprise-agent-skills
+description: Umbrella skill for the enterprise pipeline: grill-me/grilling opens and picks which skills enter, ponytail keeps it simple, design/image/database skills only when the context asks, code review closes. Start and end never get skipped; token-diet always on.
+---
+
+# Enterprise Agent Skills (umbrella)
+
+> Author: gustavolima007. License: MIT. Canonical repo: https://github.com/gustavolima007/enterprise-agent-skills
+
+This is the umbrella skill of the package: it does not replace the other skills, it runs them as a pipeline, each one stepping in at its own moment. The rule that ties it all together: small task, clear limit, human review. The agent writes, a human reviews the diff, and the merge is always a human decision.
+
+## The pipeline
+
+1. **Open with `grill-me` / `grilling` — never skip the start.** Lock down the requirement before any code: what is being asked, acceptance criteria, limits and what is out of scope. This opening step decides which of the skills below enter this request; the rest stay out.
+2. **`ponytail` for the solution.** Simplest solution that works, reuse what exists, no overengineering, diff no bigger than the issue.
+3. **Only if there is a screen: `impeccable` + taste (`design-taste-frontend`).** Design and art direction so the result does not look like a generic AI page. When changing an existing screen, also run the visual pattern check in `docs/visual-pattern-check.md` of this repo first: name the reference screen, reuse its components and variants, and compare the result side by side with it.
+4. **Only if an image is needed: `imagegen` (Firzus).** Images on brand: ask for logo/palette/brand book when missing, and check every letter of generated text. There is no home-grown image skill in this package; image generation is the skill by Firzus.
+5. **Only if it touches a database: `sql-safety-and-tuning`.** No `WHERE`, it does not run; before writing, count the rows with the same predicate, look at a sample and declare the expected result. Ambiguous scope stops the write: ask first, even under pressure.
+6. **Close with `code-review-and-quality` — never skip the end.** Structured review and testing before the merge: correctness, readability, bugs and regressions. A diff bigger than the issue goes back.
+
+## Always on
+
+- **`token-diet` stays on the whole time**, in every step above: say it once, do not repeat context, keep answers as short as the task allows.
+- **Start and end never get skipped.** `grill-me`/`grilling` opens every request and `code-review-and-quality` closes it, however small. The middle steps (screen, image, database) only enter when the context asks for them, as decided at the opening.

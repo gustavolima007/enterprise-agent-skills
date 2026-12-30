@@ -22,7 +22,7 @@ The package brings together skills I created and skills by other authors that I 
 | code-review-and-quality | Review and testing before the merge | Addy Osmani |
 | Token Diet | Token saving, on all the time | [Vijay Dixon (VDADev2022)](https://github.com/VDADev2022/token-diet) |
 
-Only the SQL skill in the package is by gustavolima007 — the image skill is Firzus's — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
+Two skills in the package are by gustavolima007 — `enterprise-agent-skills` (the umbrella) and `sql-safety-and-tuning`; the image skill is Firzus's. Both are written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
 
 ## The difference: the pipeline, not the loose skill
 
@@ -87,9 +87,9 @@ Safe database writes and tuning that doesn't change the result. No `WHERE`, it d
 
 It was born from my work as a DBA: most database incidents aren't exotic, they're an `UPDATE` without `WHERE` or a tuning change that duplicated rows in a join. I also contributed it to [caiolombello/skills](https://github.com/caiolombello/skills/pull/23).
 
-### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — created by me
+### [enterprise-agent-skills](skills/enterprise-agent-skills/SKILL.md) — created by me
 
-My image skill inside the package: it asks for the brand's logo/palette/brand book before generating, confirms light/dark and formal/fun, prefers a local open source model (like FLUX Klein on ComfyUI, zero token cost) when one is available, and checks every word and number before delivering. An image with no standard is decoration; on house standard, it's brand.
+My umbrella skill for the package: it runs the pipeline above end to end. `grill-me`/`grilling` opens every request and decides which skills enter; `ponytail` keeps the solution simple; `impeccable` + taste only when there is a screen (with the [visual pattern check](docs/visual-pattern-check.md) when changing an existing one); `imagegen` (Firzus) only when an image is needed — I do not have an image skill of my own; `sql-safety-and-tuning` only when it touches a database; `code-review-and-quality` closes. `token-diet` stays on all the time, and the start and the end never get skipped.
 
 ## Skills I use and recommend
 
@@ -225,7 +225,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.1.2** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+This package: **v1.2.0** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -239,7 +239,7 @@ This package: **v1.1.2** — 2026-12-30. Versions and releases are always in Eng
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 ## Install
 
-One command installs **all** skills in this repo — the 8 slim vendored skills in `skills/` (no heavy assets), plus `grilling` (the dependency `grill-me` calls) and `enterprise-image-generation`, 10 in total. Requires Node.js / `npx` on PATH; the install is global (`-g`) and non-interactive (`-y`):
+One command installs **all** skills in this repo — the 8 slim vendored skills in `skills/` (no heavy assets), plus `grilling` (the dependency `grill-me` calls) and `enterprise-agent-skills`, 10 in total. Requires Node.js / `npx` on PATH; the install is global (`-g`) and non-interactive (`-y`):
 
 ```bash
 npx skills add gustavolima007/enterprise-agent-skills --skill '*' -g -y
@@ -252,13 +252,13 @@ Verify afterwards with `npx skills list -g`. Attribution and license for each ve
 `install.sh` / `install.ps1` remain as the alternative that installs each skill straight from its upstream repo, at the **pinned versions** in the table below — no unpinned "latest". macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.2/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.2/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.ps1)))
 ```
 
 Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -y` per skill. Extra arguments are passed through, e.g. `bash install.sh -a claude-code` or `.\install.ps1 -a claude-code` from a clone. Verify afterwards with `npx skills list -g`.
@@ -277,4 +277,4 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 
 Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 ### Versioning
-Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.1.2**.
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.2.0**.

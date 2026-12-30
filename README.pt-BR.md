@@ -22,7 +22,7 @@ O pacote junta skills que eu criei com skills de outros autores que eu uso e rec
 | code-review-and-quality | Revisão e teste antes do merge | Addy Osmani |
 | Token Diet | Economia de tokens ligada o tempo todo | [Vijay Dixon (VDADev2022)](https://github.com/VDADev2022/token-diet) |
 
-Só a skill de SQL do pacote é do gustavolima007 — a de imagem é do Firzus — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
+Duas skills do pacote são do gustavolima007 — a `enterprise-agent-skills` (a guarda-chuva) e a `sql-safety-and-tuning`; a de imagem é do Firzus — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
 
 ## O diferencial: a esteira, não a skill solta
 
@@ -85,9 +85,9 @@ Escrita segura em banco e tuning sem mudar o resultado. Sem `WHERE` não roda; a
 
 Nasceu do meu trabalho como DBA: a maioria dos incidentes de banco não é exótica, é um `UPDATE` sem `WHERE` ou um tuning que duplicou linha em join. Também contribuí ela para o [caiolombello/skills](https://github.com/caiolombello/skills/pull/23).
 
-### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — criada por mim
+### [enterprise-agent-skills](skills/enterprise-agent-skills/SKILL.md) — criada por mim
 
-Minha skill de imagem dentro do pacote: pede logo/paleta/manual da marca antes de gerar, confirma claro/escuro e formal/divertido, prefere modelo local open source (tipo FLUX Klein no ComfyUI, custo zero de token) quando tem, e confere cada palavra e número antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
+Minha skill guarda-chuva do pacote: ela roda a esteira acima de ponta a ponta. `grill-me`/`grilling` abre toda demanda e decide quais skills entram; `ponytail` mantém a solução simples; `impeccable` + taste só quando tem tela (com o [visual pattern check](docs/visual-pattern-check.md) ao mudar uma tela existente); `imagegen` (Firzus) só quando precisa de imagem — eu não tenho skill de imagem própria; `sql-safety-and-tuning` só quando tem banco; `code-review-and-quality` fecha. `token-diet` fica sempre ligada, e o começo e o fim nunca pulam.
 
 ## Skills que eu uso e recomendo
 
@@ -221,7 +221,7 @@ imagem, a skill nova pediu logo + paleta. Detalhes em
 
 ## Skill versions
 
-Este pacote: **v1.1.2** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
+Este pacote: **v1.2.0** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -236,7 +236,7 @@ Este pacote: **v1.1.2** — 2026-12-30. Versões e releases são sempre em ingl�
  
 ## Instalação
 
-Um comando só instala **todas** as skills deste repo — as 8 skills vendorizadas slim em `skills/` (sem assets pesados), mais a `grilling` (dependência que a `grill-me` chama) e a `enterprise-image-generation`, 10 no total. Requer Node.js / `npx` no PATH; a instalação é global (`-g`) e não interativa (`-y`):
+Um comando só instala **todas** as skills deste repo — as 8 skills vendorizadas slim em `skills/` (sem assets pesados), mais a `grilling` (dependência que a `grill-me` chama) e a `enterprise-agent-skills`, 10 no total. Requer Node.js / `npx` no PATH; a instalação é global (`-g`) e não interativa (`-y`):
 
 ```bash
 npx skills add gustavolima007/enterprise-agent-skills --skill '*' -g -y
@@ -249,13 +249,13 @@ Confira depois com `npx skills list -g`. A atribuição e a licença de cada ski
 O `install.sh` / `install.ps1` continuam como alternativa: instalam cada skill direto do repo upstream, nas **versões fixadas (pin)** da tabela abaixo — nada de "latest" solto. macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.2/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.2/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.ps1)))
 ```
 
 Os dois scripts rodam um `npx skills add owner/repo@<pin> --skill <nome> -g -y` fixado por skill. Argumentos extras são repassados, ex.: `bash install.sh -a claude-code` ou `.\install.ps1 -a claude-code` a partir de um clone. Confira depois com `npx skills list -g`.
@@ -277,4 +277,4 @@ Os nomes das skills foram conferidos no frontmatter do `SKILL.md` de cada upstre
  
 ### Versionamento
  
-Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.1.2**.
+Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.2.0**.
