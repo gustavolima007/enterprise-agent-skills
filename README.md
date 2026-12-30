@@ -2,6 +2,8 @@
 
 # Enterprise Agent Skills
 
+[![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
+
 **English** | [Português](README.pt-BR.md)
 
 **An agent with no rules on a production database is an incident waiting to happen.**
