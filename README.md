@@ -20,7 +20,7 @@ The package brings together skills I created and skills by other authors that I 
 | [imagegen (Firzus)](https://github.com/Firzus/agent-skills) | Images on brand: asks for logo/palette, checks every letter | Firzus |
 | sql-safety-and-tuning | Safe writes and tuning that doesn't change the result | **gustavolima007** |
 | code-review-and-quality | Review and testing before the merge | Addy Osmani |
-| Token Diet | Token saving, on all the time | [Kulaxyz](https://github.com/Kulaxyz/token-diet) |
+| Token Diet | Token saving, on all the time | [Vijay Dixon (VDADev2022)](https://github.com/VDADev2022/token-diet) |
 
 Only the SQL skill in the package is by gustavolima007 — the image skill is Firzus's — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
 
@@ -221,7 +221,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.0.1** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+This package: **v1.1.0** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -232,18 +232,33 @@ This package: **v1.0.1** — 2026-12-30. Versions and releases are always in Eng
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
 | sql-safety-and-tuning | gustavolima007 | v1.0.0 | 2026-12-30 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
-| token-diet | Kulaxyz | commit 69919f0 (2026-07-04, no tag) | 2026-12-30 |
+| token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 ## Install
-One command installs **all** curated skills, at the **pinned versions** in the table below (no unpinned "latest"). Requires Node.js / `npx` on PATH; installs are global (`-g`) and non-interactive (`-y`).
-macOS / Linux:
+
+One command installs **all** skills in this repo — the 8 slim vendored skills in `skills/` (no heavy assets) plus `enterprise-image-generation`, 9 in total. Requires Node.js / `npx` on PATH; the install is global (`-g`) and non-interactive (`-y`):
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.0.1/install.sh | bash
+npx skills add gustavolima007/enterprise-agent-skills --skill '*' -g -y
 ```
+
+Verify afterwards with `npx skills list -g`. Attribution and license for each vendored skill are in `skills/<name>/ATTRIBUTION.md`.
+
+### Alternative: pinned upstream installs
+
+`install.sh` / `install.ps1` remain as the alternative that installs each skill straight from its upstream repo, at the **pinned versions** in the table below — no unpinned "latest". macOS / Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.sh | bash
+```
+
 Windows (PowerShell):
+
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.0.1/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.1.0/install.ps1)))
 ```
+
 Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -y` per skill. Extra arguments are passed through, e.g. `bash install.sh -a claude-code` or `.\install.ps1 -a claude-code` from a clone. Verify afterwards with `npx skills list -g`.
+
 ### Pinned versions (verified upstream)
 | Skill | Source (`owner/repo@pin`) | Pin type |
 | --- | --- | --- |
@@ -254,8 +269,8 @@ Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -
 | `design-taste-frontend` | `Leonxlnx/taste-skill@v2.6.0` | tag |
 | `imagegen` | `Firzus/agent-skills@v0.1.0-alpha.3` | tag |
 | `code-review-and-quality` | `addyosmani/agent-skills@0.6.22` | tag (no `v` prefix) |
-| `token-diet` | `Kulaxyz/token-diet@69919f0abcc4665b2fd99e0c887396876f9fdc6b` | full commit SHA (no upstream tag) |
+| `token-diet` | `VDADev2022/token-diet@a9af451265f137057bb2cd20a5101bde2c5b2156` | full commit SHA (no upstream tag) |
 
 Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 ### Versioning
-Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.0.1**.
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.1.0**.
