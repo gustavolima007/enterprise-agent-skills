@@ -116,6 +116,10 @@ Curation with credit to the authors — the content is theirs; here is my note o
 3. **Good automation is auditable automation**: who asked, what was generated, how many rows came back.
 4. **A good skill is a short rule that prevents an expensive mistake**, not a 40-page manual nobody reads.
 
+## Changing an existing screen
+
+When a change has to follow the visual pattern of another screen, run through [docs/visual-pattern-check.md](docs/visual-pattern-check.md) first: name the reference screen, reuse its components and variants, and compare the result side by side before calling it done.
+
 ## About me
 
 Gustavo Lima, DBA working with Oracle and PostgreSQL databases (PL/SQL, tuning & performance) at Oba Hortifruti. I build with agents outside work too — [oracle-dba](https://github.com/gustavolima007/oracle-dba) is my study roadmap. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)

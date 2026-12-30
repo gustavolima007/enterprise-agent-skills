@@ -114,6 +114,10 @@ Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha ano
 3. **Automação boa é a que dá pra auditar**: quem pediu, o que foi gerado, quantas linhas voltaram.
 4. **Skill boa é regra curta que evita erro caro**, não manual de 40 páginas que ninguém lê.
 
+## Alterando uma tela existente
+
+Quando uma alteração precisa seguir o padrão visual de outra tela, passe por [docs/visual-pattern-check.md](docs/visual-pattern-check.md) antes: nomeie a tela de referência, reuse os componentes e variantes dela e compare o resultado lado a lado antes de considerar o trabalho pronto.
+
 ## Sobre mim
 
 Gustavo Lima, DBA de banco Oracle e PostgreSQL (PL/SQL, tuning & performance) no Oba Hortifruti. Construo com agentes fora do trabalho também — [oracle-dba](https://github.com/gustavolima007/oracle-dba) é meu roadmap de estudos. [LinkedIn](https://www.linkedin.com/in/gustavo-lima-007/)
