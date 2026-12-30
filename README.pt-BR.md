@@ -57,6 +57,8 @@ Um pipeline, cada skill com um trabalho: clarear antes de codar, construir dentr
 
 ## Benchmarks
 
+![Benchmark v1.2.4](assets/benchmark-v124.webp)
+
 - **Tarefas-armadilha:** em 10 tarefas de escopo ambíguo, o guardrail empatou com a baseline forte **10/10 vs 10/10** — e ganhou no processo: perguntou antes de escrever, sempre.
 - **Modelo mais fraco, ganho grande:** checklist **11/16 -> 16/16** e tuning SQL **4/6 -> 6/6** com as skills, por **+8,6% de tokens**.
 - **Skill SQL sozinha:** **100% (8/8) em 3 modelos** vs 75-87,5% sem (+16,7 pp); **137.129 linhas** migradas com **0 erros**.
