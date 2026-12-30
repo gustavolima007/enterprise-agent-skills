@@ -57,6 +57,8 @@ One pipeline, each skill with one job: clarify before coding, build inside the r
 
 ## Benchmarks
 
+![Benchmark v1.2.4](assets/benchmark-v124.webp)
+
 - **Trap tasks:** on 10 ambiguous-scope tasks the guardrail tied the strong baseline **10/10 vs 10/10** — and won the tie on process: it asked before writing, every time.
 - **Weaker model, big lift:** checklist compliance **11/16 -> 16/16** and SQL tuning **4/6 -> 6/6** with the skills, for **+8.6% tokens**.
 - **SQL skill alone:** **100% (8/8) on 3 models** vs 75-87.5% without (+16.7 pp); **137,129 rows** migrated with **0 errors**; database checklist (v1.2.0) **16/18 -> 18/18**, Instacart **-99.99%**.
