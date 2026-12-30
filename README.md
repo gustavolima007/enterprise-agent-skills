@@ -17,12 +17,12 @@ The package brings together skills I created and skills by other authors that I 
 | grill-me | Opens the request, locks down the requirement and decides which skills come in | Matt Pocock |
 | Ponytail | Simplest solution, no overengineering | Dietrich Gebert |
 | Impeccable + Taste | Design and art direction when there's a screen | Paul Bakaus / Leonxlnx |
-| enterprise-image-generation | Images on brand: asks for logo/palette, checks every letter | **mine** |
+| [imagegen (Firzus)](https://github.com/Firzus/agent-skills) | Images on brand: asks for logo/palette, checks every letter | Firzus |
 | sql-safety-and-tuning | Safe writes and tuning that doesn't change the result | **mine** |
 | code-review-and-quality | Review and testing before the merge | Addy Osmani |
-| Token Diet | Token saving, on all the time | my adaptation |
+| Token Diet | Token saving, on all the time | [Kulaxyz](https://github.com/Kulaxyz/token-diet) |
 
-Two skills in the package are mine — the SQL one and the image one — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
+Only the SQL skill in the package is mine — the image skill is Firzus's — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
 
 ## The difference: the pipeline, not the loose skill
 
