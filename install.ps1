@@ -22,7 +22,7 @@ if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
 # addyosmani/agent-skills ships "code-review-and-quality" (tag has no "v");
 # VDADev2022/token-diet has no tag (MIT, Vijay Dixon), so it is pinned by full commit SHA.
 $Skills = @(
-    @{ Source = 'gustavolima007/sql-safety-and-tuning@v1.0.0'; Skill = 'sql-safety-and-tuning' }
+    @{ Source = 'gustavolima007/sql-safety-and-tuning@v1.2.0'; Skill = 'sql-safety-and-tuning' }
     @{ Source = 'mattpocock/skills@v1.3.2'; Skill = 'grill-me' }
     @{ Source = 'DietrichGebert/ponytail@v5.4.0'; Skill = 'ponytail' }
     @{ Source = 'pbakaus/impeccable@skill-v4.13.22'; Skill = 'impeccable' }
