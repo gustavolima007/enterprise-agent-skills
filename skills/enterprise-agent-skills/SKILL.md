@@ -1,6 +1,6 @@
 ---
 name: enterprise-agent-skills
-description: Umbrella skill for the enterprise pipeline: grill-me/grilling opens and picks which skills enter, ponytail keeps it simple, design/image/database skills only when the context asks, code review closes. Start and end never get skipped; token-diet always on.
+description: Umbrella skill for the enterprise pipeline — grill-me/grilling opens and picks which skills enter, ponytail keeps it simple, design/image/database skills only when the context asks, code review closes. Start and end never get skipped; token-diet always on.
 ---
 
 # Enterprise Agent Skills (umbrella)
