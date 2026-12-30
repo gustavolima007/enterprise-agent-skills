@@ -1,4 +1,4 @@
-![Enterprise Agent Skills](assets/banner-en.webp)
+![Enterprise Agent Skills](assets/banner.webp)
 
 # Enterprise Agent Skills
 
