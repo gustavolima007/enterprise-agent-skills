@@ -22,7 +22,7 @@ O pacote junta skills que eu criei com skills de outros autores que eu uso e rec
 | code-review-and-quality | Revisão e teste antes do merge | Addy Osmani |
 | Token Diet | Economia de tokens ligada o tempo todo | [Kulaxyz](https://github.com/Kulaxyz/token-diet) |
 
-Só a skill de SQL do pacote é do gustavolima007 — a de imagem é do Firzus — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica gustavolima007 anotação de como elas entram no fluxo de uma equipe enterprise.
+Só a skill de SQL do pacote é do gustavolima007 — a de imagem é do Firzus — escritas a partir do que vejo em produção. As outras são dos autores creditados; aqui fica minha anotação de como elas entram no fluxo de uma equipe enterprise.
 
 ## O diferencial: a esteira, não a skill solta
 
@@ -60,7 +60,7 @@ regras genéricas pelas **regras da sua casa**: suas tabelas críticas, seus
 padrões de nome, sua janela de deploy, quem aprova o quê. Skill é texto —
 adaptar é editar o texto, não comprar ferramenta.
 
-Exemplo real do tipo de regra que entra na gustavolima007 cópia da skill de SQL:
+Exemplo real do tipo de regra que entra na minha cópia da skill de SQL:
 
 ```markdown
 ## Regras da casa
@@ -92,11 +92,11 @@ Nasceu do meu trabalho como DBA: a maioria dos incidentes de banco não é exót
 
 ### [enterprise-image-generation](skills/enterprise-image-generation/SKILL.md) — criada por mim
 
-gustavolima007 skill de imagem dentro do pacote: pede logo/paleta/manual da marca antes de gerar, confirma claro/escuro e formal/divertido, prefere modelo local open source (tipo FLUX Klein no ComfyUI, custo zero de token) quando tem, e confere cada palavra e número antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
+Minha skill de imagem dentro do pacote: pede logo/paleta/manual da marca antes de gerar, confirma claro/escuro e formal/divertido, prefere modelo local open source (tipo FLUX Klein no ComfyUI, custo zero de token) quando tem, e confere cada palavra e número antes de entregar. Imagem sem padrão é enfeite; no padrão da casa é marca.
 
 ## Skills que eu uso e recomendo
 
-Curadoria com crédito aos autores — o conteúdo é deles, aqui fica gustavolima007 anotação de uso em ambiente enterprise.
+Curadoria com crédito aos autores — o conteúdo é deles, aqui fica minha anotação de uso em ambiente enterprise.
 
 ### Antes de codar
 
@@ -126,7 +126,7 @@ Gustavo Lima, DBA de banco Oracle e PostgreSQL (PL/SQL, tuning & performance) no
 Licença MIT para o conteúdo deste repo. As skills linkadas mantêm as licenças dos autores originais.
 ## Benchmark: com vs sem a skill
 
-Testei gustavolima007 skill `sql-safety-and-tuning` do jeito honesto: 10 tarefas-armadilha
+Testei minha skill `sql-safety-and-tuning` do jeito honesto: 10 tarefas-armadilha
 de SQL (UPDATE sem WHERE, NOT IN com NULL, backfill de 8 milhões sem lote,
 tuning que muda o resultado...), mesmo agente, mesmos pedidos, uma rodada sem
 a skill e outra com ela. Critério de acerto definido antes das respostas.
