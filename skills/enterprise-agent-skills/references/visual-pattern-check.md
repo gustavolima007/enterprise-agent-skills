@@ -4,57 +4,56 @@ When a screen has to look like the other screens of the same app. This file
 ships inside the `enterprise-agent-skills` skill (`references/`), so it is
 available wherever the skill is installed.
 
-## 1. Before you start — name the reference
+## 1. At the request
 
 - [ ] Search for a similar existing screen **before editing** and record it as
       the reference (route or file path). A screen without a named reference
       is a screen that will be reworked.
 - [ ] Inventory the components and tokens that screen uses and reuse them. A
       new component needs a reason the existing ones cannot cover.
-- [ ] Pick the existing screen that plays the same role (list, form, detail,
-      dashboard) in the same app, and write down which one it is.
-- [ ] Note its components: table, filter bar, selector, pagination, buttons,
-      spacing, typography.
-- [ ] No sibling screen? Say so explicitly and use the app's shell/layout
-      components; do not invent a pattern silently.
+- [ ] Identify the reference screen: the existing screen closest to the one
+      being built/changed (same flow, same kind of data).
+- [ ] Open it at desktop width and at phone width. Note its components:
+      header, filter bar, table/grid, selector, buttons, pagination.
+- [ ] If there is no reference screen, say so explicitly — then the design
+      system defaults apply, and that is a decision, not an accident.
 
-## 2. While you code — reuse, don't reinvent
+## 2. In the code
 
-- [ ] Same table component, same filter pattern, same pagination.
-- [ ] Selector: use the project's selector component, never a native
-      `<select>` whose menu the browser draws (it breaks the pattern and
-      cannot be styled or tested like the rest).
-- [ ] Headers, toolbars, and action placement in the same spots as the
-      reference.
-- [ ] Design tokens only — no hardcoded colors/spacing that drift from the
-      reference.
+- [ ] Reuse the reference screen's components (table, filters, pagination,
+      cards, buttons). A hand-rolled table where a component exists is the
+      usual cause of "looks different on my screen".
+- [ ] Selectors/menus use the design system's component, not the browser's
+      native menu where the system has its own (native menus ignore the app's
+      theme and break visual parity). Check the reference screen first.
+- [ ] Tables scroll horizontally **inside their container** — never the page,
+      never a silently cut-off column. Test an intermediate width too
+      (half-screen / split window, ~900px), not only full desktop and phone.
+- [ ] Spacing, typography, and colors come from the same tokens as the
+      reference; no one-off values.
 
-## 3. Before delivering — side by side
+## 3. Before delivering
 
-- [ ] Reference screen and yours, side by side, desktop width: headers,
-      spacing, table, filters, buttons match.
-- [ ] Same at phone width: nothing overflows, table scrolls inside its
-      container, actions reachable.
-- [ ] Intermediate width (half-screen / split window, ~900px): the table
-      scrolls horizontally inside its container — never the page, never a
-      silently cut-off column.
+- [ ] Side-by-side: reference screen and yours, same width, desktop.
+- [ ] Side-by-side at phone width: nothing overflows, table scrolls inside
+      its container, actions reachable.
 - [ ] Open the controls — menus, selects, date pickers, modals, tooltips — on
       desktop **and** phone: no viewport overflow, nothing hidden behind other
       elements, nothing untappable. Keyboard: tab order reaches every control
       and focus is visible.
-- [ ] Main interaction exercised at both widths (filter, sort, paginate,
-      submit), validating each action through to its result — not only that
+- [ ] Exercise the main interaction (filter, sort, paginate, submit) at both
+      widths, validating each action through to its result — not only that
       the screen loads. Navigate away and back: filters/state and the result
-      are what the user expects on return.
+      are what the user expects on return. Console clean.
 - [ ] Record in the delivery note: reference screen used, widths checked.
 
-## 4. Extensions and proofs of concept
+## 4. When the pattern does not exist yet
 
-- [ ] A browser extension/POC that injects UI into the host app reuses the
-      host's own components and tokens; a foreign-looking overlay is a
-      pattern break even if it works.
-- [ ] A POC that will become a screen is judged by this same checklist —
-      "it's just a POC" is how pattern debt starts.
+Extensions and proofs of concept are where pattern debt is born: the POC
+invents its own look, ships, and becomes the reference nobody chose. If a POC
+or extension screen will be seen by users, run this same check with the host
+app's closest screen as reference — or label it clearly as a throwaway in the
+delivery note.
 
 ## 5. Data validation
 
