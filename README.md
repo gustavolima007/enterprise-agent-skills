@@ -77,11 +77,7 @@ always asks, code review learns your team's standard, design learns your
 brand identity. That adapted process — not the downloaded skill — is what
 another company can't copy with an `npx`.
 
-## Install
 
-```bash
-npx skills add gustavolima007/enterprise-agent-skills
-```
 
 ## My skills inside the package
 
@@ -225,7 +221,7 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 
 ## Skill versions
 
-This package: **v1.0.0** — 2026-12-30. Every future update bumps the patch version.
+This package: **v1.0.1** — 2026-12-30. Versions and releases are always in English, and every approved and merged pull request or issue generates a new patch version with an English GitHub Release (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -237,3 +233,29 @@ This package: **v1.0.0** — 2026-12-30. Every future update bumps the patch ver
 | sql-safety-and-tuning | gustavolima007 | v1.0.0 | 2026-12-30 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Kulaxyz | commit 69919f0 (2026-07-04, no tag) | 2026-12-30 |
+## Install
+One command installs **all** curated skills, at the **pinned versions** in the table below (no unpinned "latest"). Requires Node.js / `npx` on PATH; installs are global (`-g`) and non-interactive (`-y`).
+macOS / Linux:
+```bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.0.1/install.sh | bash
+```
+Windows (PowerShell):
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.0.1/install.ps1)))
+```
+Both scripts run one pinned `npx skills add owner/repo@<pin> --skill <name> -g -y` per skill. Extra arguments are passed through, e.g. `bash install.sh -a claude-code` or `.\install.ps1 -a claude-code` from a clone. Verify afterwards with `npx skills list -g`.
+### Pinned versions (verified upstream)
+| Skill | Source (`owner/repo@pin`) | Pin type |
+| --- | --- | --- |
+| `sql-safety-and-tuning` | `gustavolima007/sql-safety-and-tuning@v1.0.0` | tag |
+| `grill-me` | `mattpocock/skills@v1.3.2` | tag |
+| `ponytail` | `DietrichGebert/ponytail@v5.4.0` | tag |
+| `impeccable` | `pbakaus/impeccable@skill-v4.13.22` | tag |
+| `design-taste-frontend` | `Leonxlnx/taste-skill@v2.6.0` | tag |
+| `imagegen` | `Firzus/agent-skills@v0.1.0-alpha.3` | tag |
+| `code-review-and-quality` | `addyosmani/agent-skills@0.6.22` | tag (no `v` prefix) |
+| `token-diet` | `Kulaxyz/token-diet@69919f0abcc4665b2fd99e0c887396876f9fdc6b` | full commit SHA (no upstream tag) |
+
+Skill names were verified in each upstream `SKILL.md` frontmatter at the pinned ref — note `Leonxlnx/taste-skill` ships `design-taste-frontend`, and the code-review skill is `code-review-and-quality`. Update a pin only after re-verifying the new tag/commit and skill name upstream, and keep this table, `README.pt-BR.md`, `install.sh` and `install.ps1` in sync (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+### Versioning
+Versions and releases are always in English. Every approved and merged pull request or issue generates a new patch version with an English GitHub Release — see [CONTRIBUTING.md](CONTRIBUTING.md). Current version: **v1.0.1**.
