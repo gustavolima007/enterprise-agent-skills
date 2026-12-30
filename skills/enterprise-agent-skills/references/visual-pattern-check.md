@@ -1,38 +1,40 @@
 # Visual pattern check
 
-Use before delivering any screen change. Goal: the new/changed screen looks
-like it was always part of the app — same components, spacing, and behavior as
-its sibling screens, on desktop and on a phone. This file ships inside the
-`enterprise-agent-skills` skill (`references/`), so it is available wherever
-the skill is installed.
+When a screen has to look like the other screens of the same app. This file
+ships inside the `enterprise-agent-skills` skill (`references/`), so it is
+available wherever the skill is installed.
 
 ## 1. Before you start — name the reference
 
 - [ ] Search for a similar existing screen **before editing** and record it as
       the reference (route or file path). A screen without a named reference
       is a screen that will be reworked.
-- [ ] Inventory the components and tokens that screen uses (table, filters,
-      pagination, buttons, spacing, typography) and reuse them. A new
-      component needs a reason the existing ones cannot cover.
-- [ ] List the components it uses: table, filter bar, pagination, cards,
-      buttons, form fields, dialogs.
-- [ ] Note its breakpoints: how it behaves desktop → tablet → phone.
+- [ ] Inventory the components and tokens that screen uses and reuse them. A
+      new component needs a reason the existing ones cannot cover.
+- [ ] Pick the existing screen that plays the same role (list, form, detail,
+      dashboard) in the same app, and write down which one it is.
+- [ ] Note its components: table, filter bar, selector, pagination, buttons,
+      spacing, typography.
+- [ ] No sibling screen? Say so explicitly and use the app's shell/layout
+      components; do not invent a pattern silently.
 
 ## 2. While you code — reuse, don't reinvent
 
-- [ ] Same table component as the reference (not a hand-rolled `<table>`).
-- [ ] Same filter/pagination pattern; same button variants and labels style.
-- [ ] Selectors use the project's select component — never the browser's
-      native `<select>` menu if the reference uses a custom one.
-- [ ] Spacing/typography from the design tokens, no magic numbers.
-- [ ] Loading, empty, and error states exist and match the reference.
+- [ ] Same table component, same filter pattern, same pagination.
+- [ ] Selector: use the project's selector component, never a native
+      `<select>` whose menu the browser draws (it breaks the pattern and
+      cannot be styled or tested like the rest).
+- [ ] Headers, toolbars, and action placement in the same spots as the
+      reference.
+- [ ] Design tokens only — no hardcoded colors/spacing that drift from the
+      reference.
 
-## 3. Before delivering — side-by-side
+## 3. Before delivering — side by side
 
-- [ ] Open reference and new screen side-by-side at desktop width: headers,
-      spacing, column alignment, and actions match.
-- [ ] Same comparison at phone width: no horizontal page scroll, table scrolls
-      inside its container, actions reachable, text not truncated mid-word.
+- [ ] Reference screen and yours, side by side, desktop width: headers,
+      spacing, table, filters, buttons match.
+- [ ] Same at phone width: nothing overflows, table scrolls inside its
+      container, actions reachable.
 - [ ] Intermediate width (half-screen / split window, ~900px): the table
       scrolls horizontally inside its container — never the page, never a
       silently cut-off column.
@@ -40,19 +42,19 @@ the skill is installed.
       desktop **and** phone: no viewport overflow, nothing hidden behind other
       elements, nothing untappable. Keyboard: tab order reaches every control
       and focus is visible.
-- [ ] Exercise the main interaction (filter, sort, paginate, submit) at both
-      widths, validating each action through to its result — not only that
+- [ ] Main interaction exercised at both widths (filter, sort, paginate,
+      submit), validating each action through to its result — not only that
       the screen loads. Navigate away and back: filters/state and the result
-      are what the user expects on return. Console clean.
-- [ ] If anything differs from the reference on purpose, say so in the
-      delivery note and why.
+      are what the user expects on return.
+- [ ] Record in the delivery note: reference screen used, widths checked.
 
-## 4. When there is no sibling screen
+## 4. Extensions and proofs of concept
 
-A genuinely new kind of screen still follows the design system's tokens
-(spacing scale, colors, type ramp) and the app shell's layout. State in the
-delivery note that no reference existed and which tokens/components were
-used, so the next screen can use this one as its reference.
+- [ ] A browser extension/POC that injects UI into the host app reuses the
+      host's own components and tokens; a foreign-looking overlay is a
+      pattern break even if it works.
+- [ ] A POC that will become a screen is judged by this same checklist —
+      "it's just a POC" is how pattern debt starts.
 
 ## 5. Data validation
 
