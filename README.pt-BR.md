@@ -221,7 +221,7 @@ imagem, a skill nova pediu logo + paleta. Detalhes em
 
 ## Skill versions
 
-Este pacote: **v1.2.0** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
+Este pacote: **v1.2.1** — 2026-12-30. Versões e releases são sempre em inglês, e cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Skill | Author | Version checked | Date |
 |---|---|---|---|
@@ -249,13 +249,13 @@ Confira depois com `npx skills list -g`. A atribuição e a licença de cada ski
 O `install.sh` / `install.ps1` continuam como alternativa: instalam cada skill direto do repo upstream, nas **versões fixadas (pin)** da tabela abaixo — nada de "latest" solto. macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.1/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.0/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/gustavolima007/enterprise-agent-skills/v1.2.1/install.ps1)))
 ```
 
 Os dois scripts rodam um `npx skills add owner/repo@<pin> --skill <nome> -g -y` fixado por skill. Argumentos extras são repassados, ex.: `bash install.sh -a claude-code` ou `.\install.ps1 -a claude-code` a partir de um clone. Confira depois com `npx skills list -g`.
@@ -277,4 +277,4 @@ Os nomes das skills foram conferidos no frontmatter do `SKILL.md` de cada upstre
  
 ### Versionamento
  
-Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.2.0**.
+Versões e releases são sempre em inglês. Cada PR ou issue aprovada e mergeada gera uma nova versão patch com release em inglês — veja [CONTRIBUTING.md](CONTRIBUTING.md). Versão atual: **v1.2.1**.
