@@ -1,53 +1,51 @@
-# Visual pattern check — before delivering any screen
+# Visual pattern check
 
-Enterprise apps already have a pattern: the other screens. A new or changed
-screen must look like it belongs to the same app, on desktop and on a phone.
-This file ships inside the `enterprise-agent-skills` skill (`references/`), so
-it is available wherever the skill is installed.
+Use before delivering any screen change. Goal: the new/changed screen looks
+like it was always part of the app — same components, spacing, and behavior as
+its sibling screens, on desktop and on a phone. This file ships inside the
+`enterprise-agent-skills` skill (`references/`), so it is available wherever
+the skill is installed.
 
-## 1. At the request
+## 1. Before you start — name the reference
 
-- [ ] Search for a similar existing screen (same kind of listing/form/detail)
-      **before editing** and record it as the reference (route or file path).
-      None found? Say so explicitly — do not invent a pattern silently.
+- [ ] Search for a similar existing screen **before editing** and record it as
+      the reference (route or file path). A screen without a named reference
+      is a screen that will be reworked.
 - [ ] Inventory the components and tokens that screen uses (table, filters,
       pagination, buttons, spacing, typography) and reuse them. A new
       component needs a reason the existing ones cannot cover.
-- [ ] Reproduce the request on a desktop-width window AND a phone-width
-      window. Note what actually breaks, not what you assume.
-- [ ] If the pattern is ambiguous (two siblings look different), ask which one
-      is the reference instead of picking silently.
+- [ ] List the components it uses: table, filter bar, pagination, cards,
+      buttons, form fields, dialogs.
+- [ ] Note its breakpoints: how it behaves desktop → tablet → phone.
 
-## 2. In the code
+## 2. While you code — reuse, don't reinvent
 
-- [ ] Reuse the reference screen's components (table, filters, pagination,
-      cards, buttons). A hand-rolled table where a component exists is the
-      usual cause of "looks different on my screen".
-- [ ] Tables scroll horizontally **inside their container** — never the page,
-      never a silently cut-off column. Test an intermediate width too
-      (half-screen / split window, ~900px), not only full desktop and phone.
-- [ ] Long content (names, descriptions, codes) tested with realistic worst
-      case, not just short seed data.
-- [ ] Selectors/menus use the design system's component, not the browser's
-      native menu where the system has its own (native menus ignore the app's
-      theme and break visual parity). Check the reference screen first.
-- [ ] Loading, empty, error and no-permission states exist and match the
-      reference's treatment.
+- [ ] Same table component as the reference (not a hand-rolled `<table>`).
+- [ ] Same filter/pagination pattern; same button variants and labels style.
+- [ ] Selectors use the project's select component — never the browser's
+      native `<select>` menu if the reference uses a custom one.
+- [ ] Spacing/typography from the design tokens, no magic numbers.
+- [ ] Loading, empty, and error states exist and match the reference.
 
-## 3. Before delivering
+## 3. Before delivering — side-by-side
 
-- [ ] Side-by-side: open the reference screen and the changed screen at the
-      same widths — desktop and phone — and compare headers, spacing, type,
-      buttons, table density and alignment (numbers right, text left).
-- [ ] There and back: navigate away and return; filters/state and the result
-      are what the user expects on return.
+- [ ] Open reference and new screen side-by-side at desktop width: headers,
+      spacing, column alignment, and actions match.
+- [ ] Same comparison at phone width: no horizontal page scroll, table scrolls
+      inside its container, actions reachable, text not truncated mid-word.
+- [ ] Intermediate width (half-screen / split window, ~900px): the table
+      scrolls horizontally inside its container — never the page, never a
+      silently cut-off column.
 - [ ] Open the controls — menus, selects, date pickers, modals, tooltips — on
       desktop **and** phone: no viewport overflow, nothing hidden behind other
       elements, nothing untappable. Keyboard: tab order reaches every control
       and focus is visible.
 - [ ] Exercise the main interaction (filter, sort, paginate, submit) at both
       widths, validating each action through to its result — not only that
-      the screen loads. Console clean.
+      the screen loads. Navigate away and back: filters/state and the result
+      are what the user expects on return. Console clean.
+- [ ] If anything differs from the reference on purpose, say so in the
+      delivery note and why.
 
 ## 4. When there is no sibling screen
 
