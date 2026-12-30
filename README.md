@@ -18,11 +18,11 @@ The package brings together skills I created and skills by other authors that I 
 | Ponytail | Simplest solution, no overengineering | Dietrich Gebert |
 | Impeccable + Taste | Design and art direction when there's a screen | Paul Bakaus / Leonxlnx |
 | [imagegen (Firzus)](https://github.com/Firzus/agent-skills) | Images on brand: asks for logo/palette, checks every letter | Firzus |
-| sql-safety-and-tuning | Safe writes and tuning that doesn't change the result | **mine** |
+| sql-safety-and-tuning | Safe writes and tuning that doesn't change the result | **gustavolima007** |
 | code-review-and-quality | Review and testing before the merge | Addy Osmani |
 | Token Diet | Token saving, on all the time | [Kulaxyz](https://github.com/Kulaxyz/token-diet) |
 
-Only the SQL skill in the package is mine — the image skill is Firzus's — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
+Only the SQL skill in the package is by gustavolima007 — the image skill is Firzus's — written from what I see in production. The others belong to the credited authors; what you get here is my note on how they fit into an enterprise team's workflow.
 
 ## The difference: the pipeline, not the loose skill
 
@@ -222,3 +222,18 @@ Details in [`benchmark/v4/`](benchmark/v4/).
 ![The pipeline](assets/pipeline-en.webp)
 
 ![Benchmark v3](assets/benchmark-v3-en.webp)
+
+## Skill versions
+
+This package: **v1.0.0** — 2026-12-30. Every future update bumps the patch version.
+
+| Skill | Author | Version checked | Date |
+|---|---|---|---|
+| grill-me | Matt Pocock | v1.3.2 | 2026-12-30 |
+| Ponytail | Dietrich Gebert | v5.4.0 | 2026-12-30 |
+| Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
+| Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
+| imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
+| sql-safety-and-tuning | gustavolima007 | v1.0.0 | 2026-12-30 |
+| code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
+| token-diet | Kulaxyz | commit 69919f0 (2026-07-04, no tag) | 2026-12-30 |
