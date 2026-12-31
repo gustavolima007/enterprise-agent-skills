@@ -80,6 +80,7 @@ Fork it, then edit the company layer only: stack, naming, review bar and data ru
 
 ## Versions
 
+- **v1.2.14** — enterprise-agent-skills: pre-submission checklist in `references/` (scope, diff, screen, database syntax and safety, review, delivery); SKILL.md points to it.
 - **v1.2.13** — sql-safety-and-tuning v1.2.10: lock timeout restore fixed (only an infinite wait is tightened and restored).
 - **v1.2.12** — sql-safety-and-tuning v1.2.9: valid T-SQL template, equivalence proven by full both-directions comparison, MySQL upsert has no conflict target.
 - **v1.2.11** — sql-safety-and-tuning v1.2.8: approved server/database identity frozen in Phase A and revalidated at the start of every Phase B batch; a context change or reconnect aborts.
