@@ -89,6 +89,11 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 Curadoria e manutenção de **Gustavo Lima** ([@gustavolima007](https://github.com/gustavolima007)). Autores das skills creditados na tabela acima; cada skill mantém sua licença.
 
+## Reconhecimentos
+
+- [sickn33](https://github.com/sickn33) e [agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — por integrar a `sql-safety-and-tuning` à coleção.
+- [Ponytail](https://github.com/DietrichGebert/ponytail), de [Dietrich Gebert](https://github.com/DietrichGebert) — a influência simple-first por trás da etapa de código deste pipeline.
+
 ## Licença
 
 MIT para este pacote — ver [LICENSE](LICENSE). Skills de terceiros mantêm as licenças originais.
