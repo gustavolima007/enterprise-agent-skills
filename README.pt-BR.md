@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.11** — sql-safety-and-tuning v1.2.8: identidade aprovada de servidor/banco congelada na Fase A e revalidada no início de cada lote da Fase B; mudança de contexto ou reconexão aborta.
 - **v1.2.10** — sql-safety-and-tuning v1.2.7: guarda de estado de transação (`@@TRANCOUNT` + implicit transactions) repetida no início de cada batch da Phase B, antes de session settings ou `BEGIN TRAN`.
 - **v1.2.5** — READMEs EN/PT enxutos (~150 linhas), badges mantidas, benchmark detalhado movido para [benchmark/README.pt-BR.md](benchmark/README.pt-BR.md), pin do sql-safety-and-tuning atualizado para v1.2.1.
 - **v1.2.4** — release anterior do pacote.
