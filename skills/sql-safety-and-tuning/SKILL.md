@@ -1,7 +1,7 @@
 ---
 name: sql-safety-and-tuning
 metadata:
-  version: "1.2.9"
+  version: "1.2.10"
 description: Use when writing, reviewing, or tuning SQL, EF Core LINQ, or stored procedures, especially before data-changing statements in production — preview counts, approval-gated writes, batch safely, and tune without changing results.
 ---
 
@@ -38,7 +38,12 @@ Never emit a data-changing statement without all of these:
 
 ```sql
 -- ===== Phase A: preview and freeze (run this batch alone) =====
-SET LOCK_TIMEOUT 2000;
+-- Tighten only an infinite wait; a finite session timeout is the caller's
+-- policy and is kept (state it in the preview). The original value is
+-- frozen in #ApprovedIdentity below so Phase B can restore exactly what
+-- this template changed (SET LOCK_TIMEOUT takes a literal, not a variable).
+DECLARE @OrigLockTimeout int = @@LOCK_TIMEOUT;
+IF @OrigLockTimeout = -1 SET LOCK_TIMEOUT 2000;
 -- Refuse caller-owned and implicit transactions: batch locks would be held
 -- until the outermost transaction ends, and an implicit transaction opened by
 -- the preview SELECT would keep its locks after Phase B.
@@ -59,8 +64,8 @@ ORDER BY o.Id;
 -- Freeze the approved identity alongside #ApprovedKeys, exactly one row
 -- from the preview context:
 CREATE TABLE #ApprovedIdentity (ServerName sysname, DatabaseName sysname,
-    DatabaseId int); INSERT INTO #ApprovedIdentity
-    VALUES (@@SERVERNAME, DB_NAME(), DB_ID());
+    DatabaseId int, OrigLockTimeout int); INSERT INTO #ApprovedIdentity
+    VALUES (@@SERVERNAME, DB_NAME(), DB_ID(), @OrigLockTimeout);
 -- STOP: show count + sample, wait for explicit approval.
 RETURN;
 ```
@@ -84,6 +89,7 @@ IF (SELECT COUNT(*) FROM #ApprovedIdentity) <> 1
                     AND CAST(DatabaseName AS varbinary(max)) = CAST(DB_NAME() AS varbinary(max))
                     AND DatabaseId = DB_ID())
     THROW 51004, 'Live server/database does not match the identity approved in Phase A; refusing to write.', 1;
+DECLARE @OrigLockTimeout int = (SELECT OrigLockTimeout FROM #ApprovedIdentity);
 DECLARE @ApprovedCount int = (SELECT COUNT(*) FROM #ApprovedKeys);
 SET XACT_ABORT ON;  -- any error (incl. lock timeout) rolls back instead of continuing
 BEGIN TRAN;
@@ -95,12 +101,13 @@ WHERE CAST(o.Status AS varbinary(max)) = CAST(k.ApprovedStatus AS varbinary(max)
 -- Compare approved values exactly: a case-insensitive collation treats ABC = abc (and trailing spaces) as equal. For strings compare with a binary collation (e.g. COLLATE Latin1_General_BIN2) plus DATALENGTH, or hash the approved values in Phase A and compare hashes.
   AND o.CreatedAt = k.ApprovedCreatedAt;   -- still satisfying the predicate
 IF @StillValid <> @ApprovedCount
-BEGIN ROLLBACK; THROW 51001, 'Approved rows changed; re-preview.', 1; END
+BEGIN ROLLBACK; IF @OrigLockTimeout = -1 SET LOCK_TIMEOUT -1; THROW 51001, 'Approved rows changed; re-preview.', 1; END
 UPDATE o SET Status = 'archived'
 FROM dbo.Orders o JOIN #ApprovedKeys k ON k.Id = o.Id;
 IF @@ROWCOUNT <> @ApprovedCount
-BEGIN ROLLBACK; THROW 51002, 'Rowcount mismatch.', 1; END
+BEGIN ROLLBACK; IF @OrigLockTimeout = -1 SET LOCK_TIMEOUT -1; THROW 51002, 'Rowcount mismatch.', 1; END
 COMMIT;
+IF @OrigLockTimeout = -1 SET LOCK_TIMEOUT -1; -- restore only the infinite wait this template replaced; a finite captured timeout was never changed
 -- If a lock timeout or any error cancels revalidation, never continue with a stale @StillValid: SET XACT_ABORT ON in Phase B rolls the transaction back on error, so the write never runs on an unvalidated set.
 ```
 
@@ -135,7 +142,7 @@ COMMIT;
 
 ## Operational details that bite
 
-- **Session settings:** capture what you change (`LOCK_TIMEOUT`, `XACT_ABORT` via the `@@OPTIONS` bit 16384, `lock_timeout`) and restore it on every exit path — success, error, timeout, rollback — especially on pooled connections. Prefer transaction-scoped settings (`SET LOCAL`) where supported.
+- **Session settings:** capture what you change (`LOCK_TIMEOUT`, `XACT_ABORT` via the `@@OPTIONS` bit 16384, `lock_timeout`) and restore it on every exit path — success, error, timeout, rollback — especially on pooled connections. Prefer transaction-scoped settings (`SET LOCAL`) where supported. For SQL Server, `SET LOCK_TIMEOUT` takes a literal only, so tighten only an infinite wait (`-1` -> a finite bound, restored to `-1` on exit) and keep a finite session timeout as the caller's policy, stated in the preview.
 - **Lock timeouts fail cleanly:** on timeout (SQL Server 1222, PostgreSQL `55P03`; deadlock 1205/`40P01` is different), roll back if a transaction is still active, restore session settings, and rethrow the original error. Never swallow it, commit partial work, or retry in a tight loop; a retry is a new attempt with re-preview/re-approval if anything changed.
 - **NULL is a scope decision:** `Status <> 'archived'` silently drops `NULL` rows as UNKNOWN. Decide explicitly — `(Status IS NULL OR Status <> 'archived')` or `IS NOT NULL AND ...` — and use identical NULL handling in preview, revalidation, and write (`IS DISTINCT FROM` where supported). Do not alias the `SET` target.
    Scope the alias rule by engine: in MySQL 8.0.19+ an aliased INSERT ... AS new ON DUPLICATE KEY UPDATE col = new.col is valid and the SET target stays unqualified; in SQL Server/PostgreSQL follow that engine UPDATE...FROM/RETURNING alias rules instead of copying the MySQL form.
@@ -191,7 +198,7 @@ A slow screen is rarely just a slow query. Before optimizing any single layer, t
 - [ ] Count and sample previewed with the exact predicate; approval obtained.
 - [ ] Phase A ends with `RETURN;`; Phase B runs separately, same session, only after approval.
 - [ ] Approved keys, server/database identity, and predicate/sample values frozen; revalidated exactly under lock; rowcount asserted.
-- [ ] Lock timeout set; explicit transaction; no caller-owned or implicit transaction (`@@TRANCOUNT = 0`, `(@@OPTIONS & 2) = 0`).
+- [ ] Lock timeout bounded (infinite wait tightened and restored; finite session value kept and stated); explicit transaction; no caller-owned or implicit transaction (`@@TRANCOUNT = 0`, `(@@OPTIONS & 2) = 0`).
 - [ ] Rollback limits stated (DDL/implicit commit/actual plan/side effects); no production trial run relying on rollback.
 - [ ] Large writes batched by key range over frozen keys; transaction-state and approved-identity guards repeated per batch; checkpoint persisted with each batch.
 - [ ] `MERGE` source deduplicated (all keys, matched or not); unique constraint on target join key; per-clause counts previewed.
