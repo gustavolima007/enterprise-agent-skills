@@ -27,7 +27,7 @@ Alternativa pinada e reproduzível: `./install.sh` (Linux/macOS) ou `.\install.p
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.11 | 2026-12-31 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.12 | 2026-12-31 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (sem tag, MIT) | 2026-12-30 |
 
@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.16** — sql-safety-and-tuning v1.2.12: custo do rollback avaliado antes de encerrar bloqueador idle/ativo; contagem de cada lote conferida contra sua fatia.
 - **v1.2.15** — sql-safety-and-tuning v1.2.11: modo incidente (bloqueador primeiro, cancelar antes de matar) e padrão reproduzível de benchmark no upstream; sem nova execução.
 - **v1.2.14** — enterprise-agent-skills: checklist de pré-submissão em `references/` (escopo, diff, tela, sintaxe e segurança de banco, revisão, entrega); a SKILL.md aponta para ela.
 - **v1.2.13** — sql-safety-and-tuning v1.2.10: restauração do lock timeout corrigida (só a espera infinita é apertada e restaurada).
