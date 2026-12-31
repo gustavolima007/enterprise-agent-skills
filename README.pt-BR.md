@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.14** — enterprise-agent-skills: checklist de pré-submissão em `references/` (escopo, diff, tela, sintaxe e segurança de banco, revisão, entrega); a SKILL.md aponta para ela.
 - **v1.2.13** — sql-safety-and-tuning v1.2.10: restauração do lock timeout corrigida (só a espera infinita é apertada e restaurada).
 - **v1.2.12** — sql-safety-and-tuning v1.2.9: template T-SQL válido, equivalência provada por comparação completa nos dois sentidos, upsert no MySQL sem conflict target.
 - **v1.2.11** — sql-safety-and-tuning v1.2.8: identidade aprovada de servidor/banco congelada na Fase A e revalidada no início de cada lote da Fase B; mudança de contexto ou reconexão aborta.
