@@ -1,7 +1,7 @@
 ---
 name: sql-safety-and-tuning
 metadata:
-  version: "1.2.6"
+  version: "1.2.8"
 description: Use when writing, reviewing, or tuning SQL, EF Core LINQ, or stored procedures, especially before data-changing statements in production — preview counts, approval-gated writes, batch safely, and tune without changing results.
 ---
 
@@ -27,14 +27,14 @@ Never emit a data-changing statement without all of these:
    TRUNCATE, DROP and other DDL cannot be constrained by the frozen-key gate at all: never present them as key-scoped. They need separate approval naming the exact object, its row count/size, the backup or rollback path, and the maintenance window.
 2. **Preview first, and never write unpreviewed.** Run the exact predicate as a `SELECT COUNT(*)` plus a sample of actual rows (keys and the columns that will change), and state how many rows will change. If the count surprises, stop. If you cannot obtain the preview — no read access, unresolved dynamic SQL, unknown predicate inputs — stop and escalate instead of writing blind.
    For a parent DELETE, enumerate child tables with ON DELETE CASCADE/SET NULL/SET DEFAULT from the FK catalog and any trigger effects on the parent and child tables, preview the affected count per child table, and include those children in the approval: @@ROWCOUNT/OUTPUT report only the parent rows, so verify child effects separately after the write.
-3. **An approval gate between preview and write.** Show the count, the sample, the predicate, and the target environment, then wait for explicit human approval — *even when the user asked for the change*. The approved sample is part of the contract: freeze its values (item 4) so a sample row that changes before the write aborts it, even if it still satisfies the predicate. A dry run never authorizes the real run, and approval covers only what was shown: if the count, predicate, sample, or environment changes, re-preview and re-approve. **Terminate Phase A so it cannot fall through into Phase B**: in T-SQL end the Phase A batch with `RETURN;` and execute Phase B as a separate batch in the same session only after approval. Never deliver Phase A and Phase B as one executable batch/script run.
+3. **An approval gate between preview and write.** Show the count, the sample, the predicate, and the target environment, then wait for explicit human approval — *even when the user asked for the change*. The approved sample is part of the contract: freeze its values (item 4) so a sample row that changes before the write aborts it, even if it still satisfies the predicate. A dry run never authorizes the real run, and approval covers only what was shown: if the count, predicate, sample, or environment changes, re-preview and re-approve. **Terminate Phase A so it cannot fall through into Phase B**: in T-SQL end the Phase A batch with `RETURN;` and execute Phase B as a separate batch in the same session only after approval. Freeze the approved server/database identity alongside the keys and revalidate it at the start of every Phase B batch; a context change or reconnect aborts (a reconnect also loses the frozen temp tables, so restart from Phase A). Never deliver Phase A and Phase B as one executable batch/script run.
    The preview must show the intended operation and the exact proposed assignments (SET col = value/expression, or the DELETE target and predicate), not just a count and sample. Approval binds to that exact text; changing any assignment or predicate requires a fresh preview and approval.
 4. **Bind the write to the approved keys and values.** Freeze the approved primary keys *and* the approved values of every predicate/sample column at preview time (temp table in the same session, or a durable staging table with a run id), join the write to them, and revalidate under lock that each row still holds exactly those values — not merely that it still satisfies the predicate. Any drift aborts the write and forces a re-preview. If the write must run in a new session, use durable staging, not a temp table.
 5. **Protect joined predicate inputs too.** Freezing target keys is not enough when eligibility depends on another table: lock the rows the predicate reads in *every* joined table (`UPDLOCK, HOLDLOCK` in T-SQL; `SELECT ... FOR UPDATE` in PostgreSQL/MySQL), or freeze and revalidate those inputs as well. And mind predicate inputs that locks don't freeze — clock-derived cutoffs, parameters, and configuration values must be captured once as constants before preview and reused unchanged in the write.
    Locking the joined existing rows does not protect absence or a range: a concurrent insert can still add a newly matching row. Where the predicate itself must stay stable, use range protection (HOLDLOCK/serializable key-range locks, or a unique constraint) and re-check the predicate count under lock in Phase B; any new matching row aborts for re-approval.
 6. **A transaction with a way back — where rollback actually works.** Capture the expected count *inside* the transaction from the frozen keys, assert the statement's affected-row count equals it, and roll back on any mismatch. But rollback is not a universal undo: DDL, implicit commits (MySQL; Oracle commits before *and* after DDL), non-transactional engines/tables, sequence/identity consumption, and external side effects (triggers calling out, linked servers, queues, files) survive it. Capturing an *actual* execution plan executes the statement, so it is not a safe preview either — use the estimated plan. Never trial-run DDL or a write in production relying on rollback to undo it; rehearse on a disposable clone/snapshot, or state a verified restore/reverse path and get separate approval. Keep DDL out of data-fix transactions. For large writes, batch instead of one giant transaction (section 3).
 7. **A lock timeout.** Set it before the write and state the value — SQL Server's default waits forever. A blocked write should fail fast, not queue behind (or block) production traffic.
-8. **No caller-owned or implicit transaction.** If a caller (app, EF Core, procedure) already opened the transaction, a nested `BEGIN TRAN` only bumps `@@TRANCOUNT` and the inner `COMMIT` merely decrements it — it commits nothing and releases no locks; a savepoint does not release locks either. Batch locks are held until the outermost transaction ends, so refuse to run batched writes inside a caller-owned transaction: either own the whole transaction or move the batches outside it. Refuse implicit transactions too: under `SET IMPLICIT_TRANSACTIONS ON` the preview `SELECT` opens a transaction that keeps its locks after Phase B, so reject the session before previewing when `(@@OPTIONS & 2) = 2`, and repeat both guards at the start of **every** Phase B batch, immediately before changing session settings or beginning the transaction: a caller or connection pool can open a transaction (or enable implicit transactions) during the approval pause or between batches, and the same safe refusal applies — refuse without rolling back the caller's work.
+8. **No caller-owned or implicit transaction.** If a caller (app, EF Core, procedure) already opened the transaction, a nested `BEGIN TRAN` only bumps `@@TRANCOUNT` and the inner `COMMIT` merely decrements it — it commits nothing and releases no locks; a savepoint does not release locks either. Batch locks are held until the outermost transaction ends, so refuse to run batched writes inside a caller-owned transaction: either own the whole transaction or move the batches outside it. Refuse implicit transactions too: under `SET IMPLICIT_TRANSACTIONS ON` the preview `SELECT` opens a transaction that keeps its locks after Phase B, so reject the session before previewing when `(@@OPTIONS & 2) = 2`, and repeat both guards (transaction state and approved identity) at the start of **every** Phase B batch, immediately before changing session settings or beginning the transaction: a caller or connection pool can open a transaction (or enable implicit transactions) during the approval pause or between batches, and the same safe refusal applies — refuse without rolling back the caller's work.
 
 ```sql
 -- ===== Phase A: preview and freeze (run this batch alone) =====
@@ -56,6 +56,11 @@ SELECT COUNT(*) AS ApprovedCount FROM #ApprovedKeys;
 SELECT TOP (20) k.Id, k.ApprovedStatus AS ApprovedStatus  -- sample from the frozen set; never re-read live rows for the sample
 FROM dbo.Orders o JOIN #ApprovedKeys k ON k.Id = o.Id
 ORDER BY o.Id;
+-- Freeze the approved identity alongside #ApprovedKeys, exactly one row
+-- from the preview context:
+CREATE TABLE #ApprovedIdentity (ServerName sysname, DatabaseName sysname,
+    DatabaseId int); INSERT INTO #ApprovedIdentity
+    VALUES (@@SERVERNAME, DB_NAME(), DB_ID());
 -- STOP: show count + sample, wait for explicit approval. RETURN ends this
 ```
 
@@ -129,7 +134,7 @@ COMMIT;
    Scope the alias rule by engine: in MySQL 8.0.19+ an aliased INSERT ... AS new ON DUPLICATE KEY UPDATE col = new.col is valid and the SET target stays unqualified; in SQL Server/PostgreSQL follow that engine UPDATE...FROM/RETURNING alias rules instead of copying the MySQL form.
 - **Rowcount semantics:** capture the expected count inside the transaction under lock and the actual immediately after the statement (`@@ROWCOUNT` resets on the next statement; or `OUTPUT`/`RETURNING`). Exclude no-ops so matched-vs-changed semantics cannot cause false mismatches.
 - **Locks and blocking:** before running, check holders/waiters (`sys.dm_exec_requests`/`sys.dm_tran_locks`, `pg_stat_activity`/`pg_locks`, `SHOW ENGINE INNODB STATUS`). Use concurrent/online index builds on hot tables.
-- **Backfills:** freeze target keys before the first batch, process key ranges over the frozen set, re-run the transaction-state guard at the start of each Phase B batch (before session settings or `BEGIN TRAN`), persist the checkpoint (run id, last key, counts) in the same transaction as each batch, verify before/done/remaining counts, and watch replication lag.
+- **Backfills:** freeze target keys before the first batch, process key ranges over the frozen set, re-run the transaction-state guard at the start of each Phase B batch (before session settings or `BEGIN TRAN`), re-run the transaction-state and approved-identity guards at the start of each Phase B batch (a reconnect loses the frozen temp tables: restart from Phase A), persist the checkpoint (run id, last key, counts) in the same transaction as each batch, verify before/done/remaining counts, and watch replication lag.
 - **Soft-delete and recovery:** for business data prefer `IsDeleted`/`DeletedAt` over physical `DELETE`; for DDL use a dated holding rename instead of `DROP`, keep it until verified, and confirm the backup actually restores.
 - **EF Core:** put soft-delete, tenant, and concurrency-token conditions explicitly in bulk predicates; never materialize unbounded sets (`ToList`) to update row by row.
 - **Equivalence:** compare full results both directions (`EXCEPT`/`MINUS` each way, `EXCEPT ALL` for duplicate multiplicity), every column, NULLs, types/collation, and order where consumers assume it. Beware `LEFT JOIN` + `WHERE` on the right table, `NOT IN` with NULLs, `COUNT(col)` vs `COUNT(*)`, integer division, and `DISTINCT` hiding join fan-out.
@@ -145,6 +150,8 @@ COMMIT;
 - One unbounded `UPDATE` over millions of rows in a single transaction.
 - Batching inside a caller-owned transaction and assuming locks release per batch.
 - Checking the transaction state only before Phase A, then running Phase B batches without repeating the guard.
+- Approving in one database, then running Phase B after a context change
+  or reconnect without revalidating server/database identity.
 - Trial-running DDL or a write in production trusting rollback (or an actual plan) to undo it.
 - `MERGE` from a source with duplicate keys and no unique constraint on the target.
 - Tuning by hint or rewrite without proving the result set is unchanged.
@@ -176,10 +183,10 @@ A slow screen is rarely just a slow query. Before optimizing any single layer, t
 - [ ] Scope unambiguous; predicate restated explicitly.
 - [ ] Count and sample previewed with the exact predicate; approval obtained.
 - [ ] Phase A ends with `RETURN;`; Phase B runs separately, same session, only after approval.
-- [ ] Approved keys and predicate/sample values frozen; revalidated exactly under lock; rowcount asserted.
+- [ ] Approved keys, server/database identity, and predicate/sample values frozen; revalidated exactly under lock; rowcount asserted.
 - [ ] Lock timeout set; explicit transaction; no caller-owned or implicit transaction (`@@TRANCOUNT = 0`, `(@@OPTIONS & 2) = 0`).
 - [ ] Rollback limits stated (DDL/implicit commit/actual plan/side effects); no production trial run relying on rollback.
-- [ ] Large writes batched by key range, predicate re-checked per batch.
+- [ ] Large writes batched by key range over frozen keys; transaction-state and approved-identity guards repeated per batch; checkpoint persisted with each batch.
 - [ ] `MERGE` source deduplicated (all keys, matched or not); unique constraint on target join key; per-clause counts previewed.
 - [ ] Tuning proven result-preserving (counts/checksum/sample + plan).
 - [ ] EF Core: generated SQL checked; bulk ops previewed and count asserted.
