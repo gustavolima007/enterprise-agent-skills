@@ -115,7 +115,7 @@ COMMIT;
 
 - **Duplicate source keys:** SQL Server raises error 8672 only when duplicate source rows match the *same target row*. Duplicates whose key matches no target row do not error — every copy takes the `WHEN NOT MATCHED` insert path and inserts a duplicate. Deduplicate the source or pre-check *all* source keys (`GROUP BY key HAVING COUNT(*) > 1`), matched or not, and require a unique constraint/index on the target join key. Preview the insert/update/delete counts per `WHEN` clause before executing.
 - Prefer the engine's native upsert (`ON CONFLICT`, `ON DUPLICATE KEY`) with an explicit conflict target over hand-rolled check-then-insert, which races under concurrency.
-   MySQL ON DUPLICATE KEY UPDATE has no explicit conflict target: it fires on any unique index, not just the intended key. Enumerate every unique index first, preview which one each row would collide with, and stop if a collision could come from a different index than the approved key.
+   MySQL ON DUPLICATE KEY UPDATE has no explicit conflict target: it fires on any unique index, not just the intended key. Enumerate every unique index first, preview which one each row would collide with, and stop if a collision could come from a different index than the approved key. For the affected-rows tally, an inserted row counts 1, an existing row updated to new values counts 2, and an existing row set to its current values counts 0 (unless `CLIENT_FOUND_ROWS` is set, when a matched row counts 1 even if unchanged). Compare the reported total against the expected total derived from the approved insert/update actions, not against the number of submitted keys.
 
 ## Operational details that bite
 
