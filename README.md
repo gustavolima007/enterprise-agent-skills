@@ -92,6 +92,11 @@ Fork it, then edit the company layer only: stack, naming, review bar and data ru
 
 Curated and maintained by **Gustavo Lima** ([@gustavolima007](https://github.com/gustavolima007)). Skill authors are credited in the table above; each skill keeps its own license.
 
+## Acknowledgments
+
+- [sickn33](https://github.com/sickn33) and [agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — for integrating `sql-safety-and-tuning` into the collection.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) by [Dietrich Gebert](https://github.com/DietrichGebert) — the simple-first influence behind this pipeline's code step.
+
 ## License
 
 MIT for this package — see [LICENSE](LICENSE). Third-party skills keep their original licenses.
