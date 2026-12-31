@@ -22,3 +22,4 @@ This is the umbrella skill of the package: it does not replace the other skills,
 
 - **`token-diet` stays on the whole time**, in every step above: say it once, do not repeat context, keep answers as short as the task allows.
 - **Start and end never get skipped.** `grill-me`/`grilling` opens every request and `code-review-and-quality` closes it, however small. The middle steps (screen, image, database) only enter when the context asks for them, as decided at the opening.
+- **Before delivering, run the pre-submission checklist** in `references/pre-submission-checklist.md`: requirement and scope, code and diff, screen or image work, database syntax and safety, review and testing, and delivery. Every item is checked, marked not applicable with a reason, or listed as pending.
