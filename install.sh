@@ -21,7 +21,7 @@ fi
 # addyosmani/agent-skills ships "code-review-and-quality" (tag has no "v");
 # VDADev2022/token-diet has no tag (MIT, Vijay Dixon), so it is pinned by full commit SHA.
 SKILLS=(
-  "gustavolima007/sql-safety-and-tuning@v1.2.7 sql-safety-and-tuning"
+  "gustavolima007/sql-safety-and-tuning@v1.2.8 sql-safety-and-tuning"
   "mattpocock/skills@v1.3.2 grill-me"
   "DietrichGebert/ponytail@v5.4.0 ponytail"
   "pbakaus/impeccable@skill-v4.13.22 impeccable"
