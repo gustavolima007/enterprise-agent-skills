@@ -27,7 +27,7 @@ Pinned, reproducible alternative: `./install.sh` (Linux/macOS) or `.\install.ps1
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.10 | 2026-12-31 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.11 | 2026-12-31 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 
