@@ -27,7 +27,7 @@ Pinned, reproducible alternative: `./install.sh` (Linux/macOS) or `.\install.ps1
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.8 | 2026-12-31 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.9 | 2026-12-31 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (no tag, MIT) | 2026-12-30 |
 
@@ -80,6 +80,7 @@ Fork it, then edit the company layer only: stack, naming, review bar and data ru
 
 ## Versions
 
+- **v1.2.12** — sql-safety-and-tuning v1.2.9: valid T-SQL template, equivalence proven by full both-directions comparison, MySQL upsert has no conflict target.
 - **v1.2.11** — sql-safety-and-tuning v1.2.8: approved server/database identity frozen in Phase A and revalidated at the start of every Phase B batch; a context change or reconnect aborts.
 - **v1.2.10** — sql-safety-and-tuning v1.2.7: transaction-state guard (`@@TRANCOUNT` + implicit transactions) repeated at the start of every Phase B batch, before session settings or `BEGIN TRAN`.
 - **v1.2.9** — sql-safety-and-tuning synced to v1.2.6 (MySQL upsert affected-rows counts spelled out).
