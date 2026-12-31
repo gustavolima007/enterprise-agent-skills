@@ -27,7 +27,7 @@ Alternativa pinada e reproduzível: `./install.sh` (Linux/macOS) ou `.\install.p
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.8 | 2026-12-31 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.10 | 2026-12-31 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (sem tag, MIT) | 2026-12-30 |
 
@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.13** — sql-safety-and-tuning v1.2.10: restauração do lock timeout corrigida (só a espera infinita é apertada e restaurada).
 - **v1.2.12** — sql-safety-and-tuning v1.2.9: template T-SQL válido, equivalência provada por comparação completa nos dois sentidos, upsert no MySQL sem conflict target.
 - **v1.2.11** — sql-safety-and-tuning v1.2.8: identidade aprovada de servidor/banco congelada na Fase A e revalidada no início de cada lote da Fase B; mudança de contexto ou reconexão aborta.
 - **v1.2.10** — sql-safety-and-tuning v1.2.7: guarda de estado de transação (`@@TRANCOUNT` + implicit transactions) repetida no início de cada batch da Phase B, antes de session settings ou `BEGIN TRAN`.
