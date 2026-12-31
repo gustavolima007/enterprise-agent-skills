@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.15** — sql-safety-and-tuning v1.2.11: modo incidente (bloqueador primeiro, cancelar antes de matar) e padrão reproduzível de benchmark no upstream; sem nova execução.
 - **v1.2.14** — enterprise-agent-skills: checklist de pré-submissão em `references/` (escopo, diff, tela, sintaxe e segurança de banco, revisão, entrega); a SKILL.md aponta para ela.
 - **v1.2.13** — sql-safety-and-tuning v1.2.10: restauração do lock timeout corrigida (só a espera infinita é apertada e restaurada).
 - **v1.2.12** — sql-safety-and-tuning v1.2.9: template T-SQL válido, equivalência provada por comparação completa nos dois sentidos, upsert no MySQL sem conflict target.
