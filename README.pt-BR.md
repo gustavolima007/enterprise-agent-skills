@@ -27,7 +27,7 @@ Alternativa pinada e reproduzível: `./install.sh` (Linux/macOS) ou `.\install.p
 | Impeccable | Paul Bakaus | skill-v4.13.22 | 2026-12-30 |
 | Taste | Leonxlnx | v2.6.0 | 2026-12-30 |
 | imagegen | Firzus | v0.1.0-alpha.3 | 2026-12-30 |
-| sql-safety-and-tuning | gustavolima007 | v1.2.4 | 2026-12-30 |
+| sql-safety-and-tuning | gustavolima007 | v1.2.7 | 2026-12-30 |
 | code-review-and-quality | Addy Osmani | 0.6.22 | 2026-12-30 |
 | token-diet | Vijay Dixon (VDADev2022) | commit a9af451 (sem tag, MIT) | 2026-12-30 |
 
@@ -81,6 +81,7 @@ Faça fork e edite só a camada da empresa: stack, nomenclatura, barra de review
 
 ## Versões
 
+- **v1.2.10** — sql-safety-and-tuning v1.2.7: guarda de estado de transação (`@@TRANCOUNT` + implicit transactions) repetida no início de cada batch da Phase B, antes de session settings ou `BEGIN TRAN`.
 - **v1.2.5** — READMEs EN/PT enxutos (~150 linhas), badges mantidas, benchmark detalhado movido para [benchmark/README.pt-BR.md](benchmark/README.pt-BR.md), pin do sql-safety-and-tuning atualizado para v1.2.1.
 - **v1.2.4** — release anterior do pacote.
 - **v1.2.3** — alinhamento de metadados do plugin.
