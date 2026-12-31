@@ -1,7 +1,7 @@
 {
   "": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "enterprise-agent-skills",
-  "version": "1.2.15",
+  "version": "1.2.16",
   "description": "Agent skills for enterprise database and platform work, built and used daily by an Oracle and PostgreSQL DBA. Includes SQL safety and tuning, Oracle DBA operations, incident response, and related enterprise workflows.",
   "author": {
     "name": "Gustavo Lima",
